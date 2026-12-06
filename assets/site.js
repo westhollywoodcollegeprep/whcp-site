@@ -185,3 +185,23 @@
     btn.textContent = idle;
   });
 })();
+
+/* Gentle reveal: section headings and blocks fade up as they scroll into view. Off for reduced motion. */
+(function(){
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els = document.querySelectorAll('main .sec .wrap > *, .sec .wrap > .eyebrow, .sec .wrap > .h2');
+  if (!els.length) return;
+  document.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (el, i) {
+    var r = el.getBoundingClientRect();
+    if (r.top < innerHeight) return;           // already on screen: never hide it
+    el.classList.add('rv');
+    io.observe(el);
+  });
+})();
+
+/* match the top bounce to whatever sits at the very top (navy bar on wide screens, white header otherwise) */
+(function(){var t=document.querySelector('.topbar');function f(){document.documentElement.style.setProperty('--edge-top',t&&t.offsetHeight?'var(--navy-deep)':'var(--paper)')}f();addEventListener('resize',f)})();

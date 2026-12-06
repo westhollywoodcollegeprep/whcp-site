@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8IPjQ6uCDbhgOw8GrgtzMMtruUx7iV+PI/By8pBC7YM=' 'sha256-NhkOINtptRPoTXyjLES6Q0BoxR1yy6Y6k/i6GGnaMyE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8IPjQ6uCDbhgOw8GrgtzMMtruUx7iV+PI/By8pBC7YM=' 'sha256-1IUHjRdffBXreFyRWaBICRsg9V6pWF9XAGMEZtsmo2I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WHCP Staff Clock</title>
 <meta name="robots" content="noindex, nofollow">
@@ -66,6 +66,21 @@ label{display:block;font-weight:500;margin-bottom:8px}
 .linkbtn{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--soft);text-decoration:underline;font-size:16px}
 .big{font-family:var(--display);font-weight:700;font-size:44px;line-height:1}
 .foot{display:flex;justify-content:center;padding-top:14px;margin-top:18px;border-top:1px solid var(--line)}
+/* Feel (Apple HIG): every tap answers, screens glide in, success lands with a little spring. */
+button,a,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html,body{overscroll-behavior:none}
+button{transition:transform .38s cubic-bezier(.34,1.56,.64,1),background-color .2s,border-color .2s,box-shadow .2s,opacity .2s}
+button:active:not(:disabled){transform:scale(.96);transition-duration:.08s}
+#app.enter > *{animation:feel-in .34s cubic-bezier(.2,.8,.2,1) both}
+@keyframes feel-in{from{opacity:0;transform:translateY(10px)}}
+.done .ring{animation:feel-pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.done .ring path{stroke-dasharray:24;stroke-dashoffset:24;animation:feel-draw .4s .25s ease-out forwards}
+.done h1,.done p,.done .btn{animation:feel-in .45s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes feel-pop{from{transform:scale(.4);opacity:0}}
+@keyframes feel-draw{to{stroke-dashoffset:0}}
+[aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:feel-tick .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes feel-tick{40%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){button,#app.enter > *,.done .ring,.done h1,.done p,.done .btn,[aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:none!important;transition:none!important}.done .ring path{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -175,9 +190,22 @@ function vDone(){
 function vBad(){
   return '<main><p class="banner">This phone isn’t set up for clock-in anymore. Ask us for a new setup code.</p><button class="btn" data-act="reset">Enter a new code</button></main>';
 }
+/* Feel: a short buzz on tap where the device supports it (Android phones; iPads ignore it). */
+const buzz = (ms) => { try { if (navigator.vibrate && !matchMedia('(prefers-reduced-motion: reduce)').matches) navigator.vibrate(ms); } catch (e) {} };
+document.addEventListener('pointerdown', e => { if (e.target.closest('button:not(:disabled)')) buzz(8); }, { passive: true });
+let feelView = null;
+function feelEnter(view){
+  const app = document.getElementById('app'); if (!app) return;
+  if (view === feelView) return;
+  feelView = view;
+  app.classList.remove('enter'); void app.offsetWidth; app.classList.add('enter');
+  clearTimeout(feelEnter.t); feelEnter.t = setTimeout(() => app.classList.remove('enter'), 600);
+  if (view === 'done') buzz([12, 40, 18]);
+}
 function render(){
   const V = { setup: vSetup, main: vMain, done: vDone, bad: vBad, loading: () => '<main><p class="hint">Loading…</p></main>' }[S.view];
   $('#app').innerHTML = header() + V();
+  feelEnter(S.view);
   setupSig();
 }
 

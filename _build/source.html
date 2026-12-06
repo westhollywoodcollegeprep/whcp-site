@@ -170,6 +170,27 @@ footer .foot-top{border-bottom:0}
 .rd-panel p+p{margin-top:10px}
 .rd-panel strong{color:#fff}
 .rd-q{margin-top:36px;font-size:15px}
+/* Feel: tap feedback, page transitions, gentle reveals (Apple HIG: things respond, motion explains) */
+a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.btn{transition:background .2s,border-color .2s,color .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+@view-transition{navigation:auto}
+.masthead{view-transition-name:masthead}
+::view-transition-old(root){animation:vt-out .18s ease-in both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(6px)}}
+.js-reveal .rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.js-reveal .rv.in{opacity:1;transform:none}
+.faq{interpolate-size:allow-keywords}
+.faq::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.2,.8,.2,1),content-visibility .35s allow-discrete}
+.faq[open]::details-content{height:auto}
+.faq summary::after{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.faq[open] summary::after{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.js-reveal .rv{opacity:1;transform:none;transition:none}.btn{transition:none}::view-transition-old(root),::view-transition-new(root){animation:none}.faq::details-content{transition:none}}
+/* Ends of the page: the bounce shows the colour of the edge you pulled, not a blank */
+html{background:var(--navy-deep)}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:50vh;background:var(--edge-top,var(--paper));z-index:-1;pointer-events:none}
 /* Where our graduates go */
 .grads .wrap{text-align:center}
 .grads-list{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center}
