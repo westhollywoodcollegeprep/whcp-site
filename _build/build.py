@@ -58,7 +58,7 @@ PAGES = {
     'calendar': ('2026–2027 School Calendar | West Hollywood College Prep',
                  'Holidays, breaks, and important dates for the 2026–2027 school year at West Hollywood College Preparatory School.'),
     'contact': ('Contact & Visit | West Hollywood College Preparatory School',
-                'Contact WHCP or schedule a tour: 1317 N. Crescent Heights Blvd., West Hollywood, CA 90046 · (323) 822-7900 · Office hours Mon–Fri, 8:00 AM–6:00 PM.'),
+                'Contact WHCP or schedule a tour: 1317 N. Crescent Heights Blvd., West Hollywood, CA 90046 · (323) 822-7900 · Hours Mon–Fri, 8:00 AM–6:00 PM.'),
     'students': ('Student Life | West Hollywood College Preparatory School',
                  'Clubs, activities, community service, and school-break programs for students at West Hollywood College Preparatory School.'),
     'parents': ('Parent Resources | West Hollywood College Preparatory School',
@@ -192,6 +192,26 @@ def load_source():
     return head, css, pre_main, pages, footer, img_map
 
 
+_KT_SPLIT = re.compile(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<[^>]+>)', re.S | re.I)
+_KT_PHONE = re.compile(r'\(\d{3}\)(?:\s|&nbsp;)\d{3}-\d{4}|\b\d{1,2}:\d{2}(?:\s|&nbsp;)(?:AM|PM)\b')
+_KT_WORD = re.compile(r'[^\s<>]*\w(?:-|&ndash;|&#8211;|&#8209;|\u2013|\u2011)\w[^\s<>]*')
+def _kt_len(t):
+    return len(re.sub(r'&#?\w+;', 'x', t))
+def keep_together(html):
+    """Stop phone numbers, ranges like 10-12 and short hyphenated words from breaking across lines."""
+    parts = _KT_SPLIT.split(html)
+    for i in range(0, len(parts), 2):
+        t = parts[i]
+        if not t.strip():
+            continue
+        t = _KT_PHONE.sub(lambda m: '<span class="nw">' + m.group(0) + '</span>', t)
+        segs = re.split(r'(<span class="nw">.*?</span>)', t)
+        for j in range(0, len(segs), 2):
+            segs[j] = _KT_WORD.sub(lambda m: '<span class="nw">' + m.group(0) + '</span>' if _kt_len(m.group(0)) <= 24 else m.group(0), segs[j])
+        parts[i] = ''.join(segs)
+    return ''.join(parts)
+
+
 def main():
     head, css, pre_main, pages, footer, img_map = load_source()
     missing = set(PAGES) - set(pages)
@@ -307,6 +327,7 @@ def main():
     schema_school = school_schema(key_url)
 
     def page_html(pid, content, title, desc, canonical=True, robots='index,follow', extra_schema=None):
+        content = keep_together(content)
         url = SITE + ('/' if pid == 'home' else '/' + pid)
         nav = pre_main
         grp = GROUPS.get(pid)
@@ -315,7 +336,7 @@ def main():
             nav = nav.replace(f'<li data-group="{grp}"><a href=', f'<li data-group="{grp}"><a class="on" href=', 1)
         href = '/' if pid == 'home' else '/' + pid
         nav = re.sub(rf'(<a)( href="{re.escape(href)}">)', r'\1 aria-current="page"\2', nav)
-        foot = footer
+        foot = keep_together(footer)
         lines = ['<!DOCTYPE html>', '<html lang="en">', '<head>', '<meta charset="UTF-8">',
                  '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
                  f'<title>{esc(title)}</title>', f'<meta name="description" content="{esc(desc)}">',

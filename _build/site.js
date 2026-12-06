@@ -208,3 +208,13 @@
 
 /* lazy photos fade in once loaded instead of popping in */
 (function(){document.querySelectorAll('main img[loading="lazy"]').forEach(function(i){if(i.complete&&i.naturalWidth)return;i.classList.add('fade');function d(){i.classList.add('in')}i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true})})})();
+
+/* phones: footer link groups fold open on tap */
+(function(){var mq=matchMedia('(max-width:600px)');document.querySelectorAll('.foot-col h2').forEach(function(h){var c=h.parentNode;function sync(){if(mq.matches){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',c.classList.contains('open')?'true':'false')}else{h.removeAttribute('role');h.removeAttribute('tabindex');h.removeAttribute('aria-expanded')}}function t(){if(!mq.matches)return;c.classList.toggle('open');sync()}h.addEventListener('click',t);h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});mq.addEventListener('change',sync);sync()})})();
+
+/* phones: make the hero tall enough for its tallest slide, so nothing is cut off */
+(function(){var h=document.querySelector('.hero');if(!h)return;var mq=matchMedia('(max-width:600px)');function fit(){if(!mq.matches){h.style.minHeight='';return}var m=0;h.querySelectorAll('.hero-slide .wrap, .hero-content').forEach(function(w){m=Math.max(m,w.scrollHeight)});h.style.minHeight=m?Math.max(560,m+56)+'px':''}fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit)})();
+
+/* label each table cell with its column name, so phone tables can stack */
+(function(){document.querySelectorAll('table.tuition').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(h[i])c.setAttribute('data-label',h[i])})})})})();
+

@@ -836,6 +836,139 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   .wordmark strong{font-size:15px}
   .wordmark span{font-size:12px}
 }
+
+/* ===== Phones: built for the thumb, not a shrunk desktop ===== */
+.mbar{display:none}
+.accred-svg{display:none}
+.masthead .wordmark span.accred-line{display:block}
+.nw{white-space:nowrap}
+@media(max-width:600px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .topbar{display:none}
+  .mbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:385;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:12px;font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--navy);text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+  .mbar a:active{transform:scale(.95);transition-duration:.08s;background:var(--stone)}
+  .mbar svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .mbar .mbar-go{background:var(--navy);color:#fff;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .mbar .mbar-go:active{background:var(--navy-deep)}
+  .mobnav.open ~ .mbar{display:none}
+  .wc-launch{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .wc-peek{bottom:calc(78px + env(safe-area-inset-bottom))}
+
+  /* accreditation line under the name, as on desktop */
+  .masthead .wrap{height:74px}
+  .mobnav{top:74px}
+  /* accreditation line drawn as a scalable graphic: always exactly the width of the name, one line, on any phone or text setting */
+  .masthead .wordmark span.accred-line{display:none}
+  .masthead .brand{flex:1;min-width:0}
+  .masthead .wordmark{flex:1;min-width:0}
+  .masthead .accred-svg{display:block;width:100%;max-width:250px;height:auto;margin-top:4px;overflow:visible;fill:var(--mute);font-family:'Jost',sans-serif;font-weight:500}
+
+  /* menu: bigger rows */
+  .mobnav{padding:20px 22px calc(48px + env(safe-area-inset-bottom))}
+  .mobnav .group{padding:14px 0}
+  .mobnav a{font-size:18px;padding:11px 0}
+  .mobnav .mob-cta{margin-top:24px}
+
+  /* rhythm */
+  .sec{padding:46px 0}
+  .h2{font-size:31px;line-height:1.12}
+
+  /* home: hero */
+  .hero{min-height:560px}
+  .hero-content{padding:40px 0 56px}
+  .hero h1{font-size:38px;margin-bottom:16px}
+  .hero-content p{font-size:15.5px;line-height:1.6}
+  .hero-slide--brand{background-image:linear-gradient(180deg,var(--navy-deep),var(--navy))!important}
+  .hero-actions{display:flex;flex-wrap:nowrap;gap:10px}
+  .hero-actions .btn{flex:1;min-width:0;padding-left:8px;padding-right:8px;font-size:10.5px;letter-spacing:.12em;white-space:nowrap;text-align:center}
+
+  /* every fact strip (home facts, "At a Glance"): the same tight 2x2 */
+  .factbar .wrap{grid-template-columns:1fr 1fr;padding:0}
+  .factbar .fact{padding:16px 10px;border-left:1px solid var(--line);border-top:1px solid var(--line)}
+  .factbar .fact:nth-of-type(-n+2){border-top:0}
+  .factbar .fact:nth-of-type(odd){border-left:0}
+  .factbar .fact b{font-size:17px}
+  .factbar--glance .wrap{padding-top:14px}
+  .glance-label{left:18px}
+
+  /* every inner-page header: photo as a crisp strip on top, title below on navy (never a stretched crop) */
+  .phero[style*="background-image"]{background-size:0 0}
+  .phero[style*="background-image"]::after{content:"";position:absolute;left:0;right:0;top:0;height:40vw;background-image:inherit;background-size:cover;background-position:center;z-index:0}
+  .phero[style*="background-image"]::before{inset:auto 0 auto 0;top:0;height:40vw;z-index:1;background:linear-gradient(180deg,rgba(7,16,31,0) 55%,var(--navy-deep) 100%)}
+  .phero[style*="background-image"] .wrap{z-index:2;padding-top:calc(40vw + 6px)}
+  .phero .wrap{padding-bottom:34px}
+  .crumb{flex-wrap:nowrap;white-space:nowrap;gap:8px;letter-spacing:.12em;font-size:10px;margin-bottom:14px}
+  .phero h1{font-size:36px;margin-bottom:12px}
+  .phero p{font-size:15.5px;line-height:1.65}
+
+  /* home: shorter intro */
+  #page-home .intro-copy p + p{display:none}
+  #page-home .intro-grid{gap:14px}
+
+  /* home: programs as swipeable cards */
+  #page-home .div-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 8px;scroll-padding:0 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #page-home .div-grid::-webkit-scrollbar{display:none}
+  #page-home .div-grid .pcard{flex:0 0 80%;scroll-snap-align:start;border-radius:14px;overflow:hidden}
+  #page-home .pcard figure{aspect-ratio:16/10}
+  #page-home .pcard-body{padding:16px 18px 20px}
+  #page-home .pcard-body h3{font-size:21px}
+  #page-home .pcard-body p{font-size:14px;line-height:1.55}
+  #page-home .sec-head{margin-bottom:20px}
+
+  /* home: principal, why, graduates, enroll */
+  .home-principal blockquote{font-size:21px;line-height:1.4}
+  .home-why{gap:18px}
+  .home-why h3{font-size:19px;margin-bottom:4px}
+  .home-why p{font-size:14.5px;line-height:1.6}
+  .grads-list{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:20px}
+  .grads-list li{font-size:17px;padding:6px 14px;border:1px solid var(--brass-line);border-radius:999px;background:var(--paper)}
+  .grads-more{font-size:14px}
+  .ctaband-btns .btn--ghost{display:none}
+  .ctaband-btns .btn{width:100%;text-align:center}
+
+  /* tables: each row becomes a small card, labels beside values */
+  .table-scroll{border:0;background:none;overflow:visible}
+  .tuition{min-width:0}
+  .tuition thead{display:none}
+  .tuition tr{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-bottom:10px}
+  .tuition td{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);text-align:right}
+  .tuition td::before{content:attr(data-label);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding-top:3px}
+  .tuition td:first-child{display:block;text-align:left;font-size:16px;padding:10px 0}
+  .tuition td:first-child::before{content:none}
+  .tuition tr td:last-child{border-bottom:0}
+  .tuition tbody tr:hover td{background:none}
+
+  /* info tiles (visit us, admissions notes, transcripts, parents): one standard */
+  .visit-grid{gap:20px}
+  .rows{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:10px;border:0;margin-top:18px}
+  .row{display:block;padding:14px 14px 15px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+  .row--fax{display:none}
+  .row{grid-column:1/-1}
+  .row--half{grid-column:auto}
+  .row h3{font-size:10.5px;padding:0;margin-bottom:4px}
+  .row p{font-size:14.5px;line-height:1.5}
+  .row a{border:0}
+  .visit-grid .btn[href="/contact"]:not(.btn--line){display:none}
+  .visit-grid .btn--line{width:100%;text-align:center;margin-top:10px}
+  .mapframe{height:240px;border-radius:12px;overflow:hidden}
+  .toy-art{width:40%;max-width:170px}
+  .feat-art{width:38%;max-width:160px}
+
+  /* footer: lighter, links fold away */
+  .foot-top{gap:0;padding:44px 0 20px}
+  .foot-brand{padding-bottom:22px}
+  .foot-brand > p,.foot-brand address [data-nosnippet],.foot-seal{display:none}
+  .foot-col{border-top:1px solid rgba(255,255,255,.12)}
+  .foot-col h2{display:flex;justify-content:space-between;align-items:center;margin:0;padding:16px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .foot-col h2::after{content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s cubic-bezier(.2,.8,.2,1);opacity:.7}
+  .foot-col.open h2::after{transform:rotate(-135deg) translateY(-1px)}
+  .foot-col ul{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1)}
+  .foot-col.open ul{max-height:420px}
+  .foot-col li:last-child{padding-bottom:14px}
+  .foot-col:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot-bottom{padding-top:22px}
+}
 </style>
 </head>
 <body>
@@ -862,6 +995,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <strong>West Hollywood</strong>
         <span>College Preparatory School</span>
         <span class="accred-line">Accredited by the Western Association of Schools and Colleges</span>
+        <svg class="accred-svg" viewBox="0 0 300 12.5" aria-hidden="true" focusable="false"><text x="0" y="9" font-size="10.2" textLength="300" lengthAdjust="spacingAndGlyphs">Accredited by the Western Association of Schools and Colleges</text></svg>
       </span>
     </a>
     <nav aria-label="Primary">
@@ -952,7 +1086,15 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <div class="mob-cta">
     <a class="btn btn--gold" href="/admissions">Apply for Admission</a>
     <a class="btn btn--ghost" href="/contact">Schedule a Visit</a>
+    <a class="btn btn--ghost" href="tel:+13238227900">Call (323) 822-7900</a>
   </div>
+</nav>
+
+<!-- ===== Phone action bar ===== -->
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:+13238227900"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Call</a>
+  <a href="/contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Tour</a>
+  <a class="mbar-go" href="/admissions">Apply</a>
 </nav>
 
 <main id="app" tabindex="-1">
@@ -1084,7 +1226,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
     <div class="hero-scrim"></div>
     <div class="hero-content">
       <div class="wrap">
-        <h1>Private Pre&#8209;K&ndash;12 School in West Hollywood</h1>
+        <h1>Private <span class="nw">Pre&#8209;K&ndash;12</span> School in West Hollywood</h1>
         <p>Now enrolling for 2026&ndash;2027. A nonprofit school with small classes, an exceptional curriculum, and a community that knows every student by name, from pre&#8209;school to college acceptance.</p>
         <div class="hero-actions">
           <a class="btn btn--gold" href="/admissions">Apply for Admission</a>
@@ -1234,10 +1376,10 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
           <h2 class="h2" style="margin-bottom:36px">Visit Us</h2>
           <div class="rows">
             <div class="row"><h3>Address</h3><p>1317 N. Crescent Heights Blvd.<br>West Hollywood, CA 90046</p></div>
-            <div class="row"><h3>Telephone</h3><p><a href="tel:+13238227900">(323) 822-7900</a></p></div>
-            <div class="row" data-nosnippet><h3>Facsimile</h3><p>(323) 822-7999</p></div>
+            <div class="row row--half"><h3>Telephone</h3><p><a href="tel:+13238227900">(323) 822-7900</a></p></div>
+            <div class="row row--fax" data-nosnippet><h3>Facsimile</h3><p>(323) 822-7999</p></div>
             <div class="row"><h3>Email</h3><p><a href="mailto:info@westhollywoodschool.com">info@westhollywoodschool.com</a></p></div>
-            <div class="row"><h3>Office Hours</h3><p>Monday &ndash; Friday, 8:00 AM &ndash; 6:00 PM</p></div>
+            <div class="row row--half"><h3>Hours</h3><p>Monday &ndash; Friday, 8:00 AM &ndash; 6:00 PM</p></div>
           </div>
           <div style="margin-top:40px;display:flex;gap:16px;flex-wrap:wrap">
             <a class="btn" href="/contact">Schedule a Tour</a>
@@ -2270,9 +2412,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
           <h2 class="h2" style="margin-bottom:36px">Our Campus</h2>
           <div class="rows" style="margin-bottom:40px">
             <div class="row"><h3>Address</h3><p>1317 N. Crescent Heights Blvd.<br>West Hollywood, CA 90046</p></div>
-            <div class="row"><h3>Telephone</h3><p><a href="tel:+13238227900">(323) 822-7900</a></p></div>
-            <div class="row" data-nosnippet><h3>Fax</h3><p>(323) 822-7999</p></div><div class="row"><h3>Email</h3><p><a href="mailto:info@westhollywoodschool.com">info@westhollywoodschool.com</a></p></div>
-            <div class="row"><h3>Office Hours</h3><p>Monday &ndash; Friday, 8:00 AM &ndash; 6:00 PM</p></div>
+            <div class="row row--half"><h3>Telephone</h3><p><a href="tel:+13238227900">(323) 822-7900</a></p></div>
+            <div class="row row--fax" data-nosnippet><h3>Fax</h3><p>(323) 822-7999</p></div><div class="row"><h3>Email</h3><p><a href="mailto:info@westhollywoodschool.com">info@westhollywoodschool.com</a></p></div>
+            <div class="row row--half"><h3>Hours</h3><p>Monday &ndash; Friday, 8:00 AM &ndash; 6:00 PM</p></div>
           </div>
           <div class="mapframe"><iframe src="https://maps.google.com/maps?q=West+Hollywood+College+Preparatory+School,+1317+N+Crescent+Heights+Blvd,+West+Hollywood,+CA+90046&z=15&output=embed" allowfullscreen loading="lazy" title="Map to West Hollywood College Preparatory School"></iframe></div>
         </div>
@@ -2403,7 +2545,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <h2>Parent Teacher Organization</h2>
         <p>WHCP's Parent Teacher Organization meets regularly to discuss ways for parents to enhance the quality of, and resources for, student life and learning. We invite you to become a PTO leader, organizing school projects, events, and fundraisers and bringing other parents and teachers on board to support your work.</p>
         <p style="color:rgba(255,255,255,.55);font-size:14px">To attend our next PTO meeting, please contact us.</p>
-        <a class="btn btn--gold" href="/contact">Contact the School Office</a>
+        <a class="btn btn--gold" href="/contact">Contact Us</a>
       </div>
 
       <span class="eyebrow">Communication</span>

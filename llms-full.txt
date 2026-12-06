@@ -4,7 +4,7 @@
 
 - Address: 1317 N. Crescent Heights Blvd., West Hollywood, CA 90046, USA
 - Phone: (323) 822-7900 · Fax: (323) 822-7999 · Email: info@westhollywoodschool.com
-- Office hours: Monday–Friday, 8:00 AM–6:00 PM
+- Hours: Monday–Friday, 8:00 AM–6:00 PM
 - Directions / Google Maps: https://www.google.com/maps/search/?api=1&query=West+Hollywood+College+Preparatory+School
 - Accreditation: Accrediting Commission for Schools, Western Association of Schools and Colleges (ACS WASC)
 - Licensing: Licensed Childcare Center (California Department of Social Services, Community Care Licensing)
@@ -220,7 +220,7 @@ Grades 1–5 in small classes where every child is known. Learn More
 #### Middle & High School
 College-preparatory Grades 6–12. Learn More
 #### After School Programs
-Supervised study, enrichment, and care until 5:00 PM. Learn More
+Supervised study, enrichment, and care until 5:00 PM . Learn More
 #### Individual Programs
 One-on-one learning built around each student. Learn More
 #### Tutoring Center
@@ -265,7 +265,7 @@ Play-based pre-school for ages 2–4 and Kindergarten. Learn More
 #### Middle & High School
 College-preparatory Grades 6–12. Learn More
 #### After School Programs
-Supervised study, enrichment, and care until 5:00 PM. Learn More
+Supervised study, enrichment, and care until 5:00 PM . Learn More
 #### Individual Programs
 One-on-one learning built around each student. Learn More
 #### Tutoring Center
@@ -313,7 +313,7 @@ Play-based pre-school for ages 2–4 and Kindergarten. Learn More
 #### Elementary School
 Grades 1–5 in small classes where every child is known. Learn More
 #### After School Programs
-Supervised study, enrichment, and care until 5:00 PM. Learn More
+Supervised study, enrichment, and care until 5:00 PM . Learn More
 #### Individual Programs
 One-on-one learning built around each student. Learn More
 #### Tutoring Center
@@ -402,7 +402,7 @@ Grades 1–5 in small classes where every child is known. Learn More
 #### Middle & High School
 College-preparatory Grades 6–12. Learn More
 #### After School Programs
-Supervised study, enrichment, and care until 5:00 PM. Learn More
+Supervised study, enrichment, and care until 5:00 PM . Learn More
 #### Tutoring Center
 All subjects and SAT/ACT prep with professional tutors. Learn More
 #### International Students
@@ -451,7 +451,7 @@ Grades 1–5 in small classes where every child is known. Learn More
 #### Middle & High School
 College-preparatory Grades 6–12. Learn More
 #### After School Programs
-Supervised study, enrichment, and care until 5:00 PM. Learn More
+Supervised study, enrichment, and care until 5:00 PM . Learn More
 #### Individual Programs
 One-on-one learning built around each student. Learn More
 #### International Students
@@ -499,7 +499,7 @@ Grades 1–5 in small classes where every child is known. Learn More
 #### Middle & High School
 College-preparatory Grades 6–12. Learn More
 #### After School Programs
-Supervised study, enrichment, and care until 5:00 PM. Learn More
+Supervised study, enrichment, and care until 5:00 PM . Learn More
 #### Individual Programs
 One-on-one learning built around each student. Learn More
 #### Tutoring Center
@@ -561,7 +561,7 @@ Yes. Students from any country are welcome year-round. WHCP is SEVP-certified to
 Do you offer tutoring for students who don't attend WHCP?
 Our Tutoring Center offers one-on-one and small-group sessions in all core subjects, plus SAT and ACT preparation, after school, on weekends, and during school breaks. Contact us to discuss your student's needs.
 How do we schedule a tour?
-Call (323) 822-7900 or send us a message through our contact form. We’re open Monday–Friday, 8:00 AM–6:00 PM, at 1317 N. Crescent Heights Blvd., West Hollywood, CA 90046.
+Call (323) 822-7900 or send us a message through our contact form. We’re open Monday–Friday, 8:00 AM – 6:00 PM , at 1317 N. Crescent Heights Blvd., West Hollywood, CA 90046.
 Apply Now
 ### Begin Your Application
 #### Open Enrollment
@@ -624,7 +624,7 @@ West Hollywood, CA 90046
 (323) 822-7999
 #### Email
 info@westhollywoodschool.com
-#### Office Hours
+#### Hours
 Monday – Friday, 8:00 AM – 6:00 PM
 Google Maps: https://www.google.com/maps/search/?api=1&query=West+Hollywood+College+Preparatory+School
 
@@ -677,7 +677,7 @@ PTO
 ### Parent Teacher Organization
 WHCP's Parent Teacher Organization meets regularly to discuss ways for parents to enhance the quality of, and resources for, student life and learning. We invite you to become a PTO leader, organizing school projects, events, and fundraisers and bringing other parents and teachers on board to support your work.
 To attend our next PTO meeting, please contact us.
-Contact the School Office
+Contact Us
 Communication
 ### Parent & Teacher Meetings
 We encourage parents and teachers to communicate about their child's progress throughout the school year. Healthy parent–teacher partnerships are key to every student's success.
