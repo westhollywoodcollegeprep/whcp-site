@@ -205,3 +205,6 @@
 
 /* match the top bounce to whatever sits at the very top (navy bar on wide screens, white header otherwise) */
 (function(){var t=document.querySelector('.topbar');function f(){document.documentElement.style.setProperty('--edge-top',t&&t.offsetHeight?'var(--navy-deep)':'var(--paper)')}f();addEventListener('resize',f)})();
+
+/* lazy photos fade in once loaded instead of popping in */
+(function(){document.querySelectorAll('main img[loading="lazy"]').forEach(function(i){if(i.complete&&i.naturalWidth)return;i.classList.add('fade');function d(){i.classList.add('in')}i.addEventListener('load',d,{once:true});i.addEventListener('error',d,{once:true})})})();
