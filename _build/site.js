@@ -259,8 +259,8 @@
   function hideNotice(){var n=document.getElementById('pc-note');if(n)n.remove()}
   if(on&&!gpc&&!choice){
     var n=document.createElement('div');n.id='pc-note';n.className='pc-note';n.setAttribute('role','region');n.setAttribute('aria-label','Cookie notice');
-    n.innerHTML='<p>We use cookies to understand visits and show our ads to families. <a href="/privacy#cookies">Learn more</a></p><div class="pc-note-btns"><button type="button" data-v="out">Opt out</button><button type="button" data-v="in">OK</button></div>';
-    n.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');set(v);hideNotice();if(v==='out')location.reload()});
+    n.innerHTML='<p>This site uses cookies to improve your experience.</p><div class="pc-note-btns"><button type="button" data-v="choices">Privacy Choices</button><button type="button" data-v="in">OK</button></div>';
+    n.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');if(v==='choices'){panel();return}set(v);hideNotice()});
     document.body.appendChild(n);
   }
 })();
