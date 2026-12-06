@@ -106,6 +106,18 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
        "img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io https://script.google.com https://script.googleusercontent.com; "
        "form-action https://formspree.io; frame-src https://maps.google.com https://www.google.com; "
        "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
+# Ads and traffic measurement. Fill these in to switch tracking on; empty means nothing loads.
+META_PIXEL_ID = ''   # Meta (Facebook/Instagram) Pixel ID, digits only
+GA4_ID = ''          # Google Analytics 4 measurement ID, like G-XXXXXXXXXX
+GADS_ID = ''         # optional Google Ads tag, like AW-XXXXXXXXX
+if GA4_ID or GADS_ID:
+    CSP = (CSP.replace("script-src 'self'", "script-src 'self' https://www.googletagmanager.com")
+              .replace("img-src 'self' data:", "img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://googleads.g.doubleclick.net")
+              .replace("connect-src 'self'", "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://*.doubleclick.net"))
+if META_PIXEL_ID:
+    CSP = (CSP.replace("script-src 'self'", "script-src 'self' https://connect.facebook.net")
+              .replace("img-src 'self' data:", "img-src 'self' data: https://www.facebook.com")
+              .replace("connect-src 'self'", "connect-src 'self' https://www.facebook.com https://connect.facebook.net"))
 if CHAT_URL:
     _chat_origin = '/'.join(CHAT_URL.split('/')[:3])
     CSP = CSP.replace("connect-src 'self'", "connect-src 'self' " + _chat_origin)
@@ -310,6 +322,7 @@ def main():
     # ---- shared JS
     js = (BUILD / 'site.js').read_text(encoding='utf-8')
     js = js.replace('__ROUTES__', json.dumps(sorted(PAGES))).replace('__SHEET_URL__', json.dumps(SHEET_URL))
+    js = js.replace('__TRACK__', json.dumps({'meta': META_PIXEL_ID, 'ga': GA4_ID, 'ads': GADS_ID}))
     js_v = hashlib.sha1(js.encode()).hexdigest()[:8]
     (ROOT / 'assets' / 'site.js').write_text(js, encoding='utf-8')
     chat_js = (BUILD / 'chat.js').read_text(encoding='utf-8').replace('__CHAT_URL__', json.dumps(CHAT_URL))

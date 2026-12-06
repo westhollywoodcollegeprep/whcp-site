@@ -218,3 +218,49 @@
 /* label each table cell with its column name, so phone tables can stack */
 (function(){document.querySelectorAll('table.tuition').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent.trim()});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){if(h[i])c.setAttribute('data-label',h[i])})})})})();
 
+
+/* ===== Privacy choices + ad and traffic measurement =====
+   California-style opt-out: measurement runs unless the visitor opts out here or their browser sends
+   Global Privacy Control (GPC), which we always honor. Nothing loads until IDs are set in build.py. */
+(function(){
+  var T=__TRACK__, KEY='whcp-privacy';
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+  var gpc=navigator.globalPrivacyControl===true, choice=get(), out=gpc||choice==='out', on=!!(T.meta||T.ga||T.ads);
+  function load(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
+  if(on&&!out){
+    if(T.ga||T.ads){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());if(T.ga)gtag('config',T.ga);if(T.ads)gtag('config',T.ads);load('https://www.googletagmanager.com/gtag/js?id='+(T.ga||T.ads))}
+    if(T.meta){var f=window.fbq=function(){f.callMethod?f.callMethod.apply(f,arguments):f.queue.push(arguments)};if(!window._fbq)window._fbq=f;f.push=f;f.loaded=true;f.version='2.0';f.queue=[];load('https://connect.facebook.net/en_US/fbevents.js');fbq('init',T.meta);fbq('track','PageView')}
+  }
+  /* the moments that matter for ads: someone reaches out */
+  function mark(name,ga){if(out)return;if(window.fbq)fbq('track',name);if(window.gtag)gtag('event',ga)}
+  document.addEventListener('submit',function(e){var f=e.target;if(f&&f.tagName==='FORM')mark('Lead','generate_lead')},true);
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)mark('Contact','click_to_call');else if(h.indexOf('mailto:')===0)mark('Contact','click_to_email');else if(/\/admissions$/.test(h)&&/apply/i.test(a.textContent))mark('ViewContent','apply_click')},true);
+
+  /* "Your Privacy Choices" panel, opened from the footer link or the notice */
+  function panel(){
+    var d=document.getElementById('pc-panel');if(d){d.showModal();return}
+    d=document.createElement('dialog');d.id='pc-panel';d.className='pc-panel';d.setAttribute('aria-labelledby','pc-h');
+    var cur=out?'out':'in';
+    d.innerHTML='<form method="dialog"><h2 id="pc-h">Your Privacy Choices</h2>'+
+      (gpc?'<p class="pc-gpc">Your browser&rsquo;s privacy signal (Global Privacy Control) is on, so we are honoring it: we do not share your information for ads.</p>':
+      '<p>We use cookies to see how families find and use our site, and to show our ads to people who visited. You can opt out of sharing for ads at any time.</p>'+
+      '<label class="pc-opt"><input type="radio" name="pc" value="in"'+(cur==='in'?' checked':'')+'> Allow</label>'+
+      '<label class="pc-opt"><input type="radio" name="pc" value="out"'+(cur==='out'?' checked':'')+'> Do not sell or share my personal information</label>')+
+      '<p class="pc-small">See our <a href="/privacy#cookies">Privacy Policy</a>.</p>'+
+      '<div class="pc-btns">'+(gpc?'':'<button class="btn" value="save">Save</button>')+'<button class="btn btn--line" value="close">Close</button></div></form>';
+    document.body.appendChild(d);
+    d.addEventListener('close',function(){if(d.returnValue!=='save')return;var v=(d.querySelector('input[name=pc]:checked')||{}).value;if(!v)return;var was=out;set(v);hideNotice();if(v==='out'&&!was)location.reload();else if(v==='in'&&was&&!gpc)location.reload()});
+    d.showModal();
+  }
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-privacy-choices]');if(a){e.preventDefault();panel()}});
+
+  /* one small notice on the first visit (not shown when GPC already decided it) */
+  function hideNotice(){var n=document.getElementById('pc-note');if(n)n.remove()}
+  if(on&&!gpc&&!choice){
+    var n=document.createElement('div');n.id='pc-note';n.className='pc-note';n.setAttribute('role','region');n.setAttribute('aria-label','Cookie notice');
+    n.innerHTML='<p>We use cookies to understand visits and show our ads to families. <a href="/privacy#cookies">Learn more</a></p><div class="pc-note-btns"><button type="button" data-v="out">Opt out</button><button type="button" data-v="in">OK</button></div>';
+    n.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-v');set(v);hideNotice();if(v==='out')location.reload()});
+    document.body.appendChild(n);
+  }
+})();

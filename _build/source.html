@@ -969,6 +969,29 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   .foot-col:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
   .foot-bottom{padding-top:22px}
 }
+
+/* privacy notice + choices */
+.pc-note{position:fixed;left:16px;right:16px;bottom:16px;z-index:395;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px rgba(7,16,31,.18);animation:pc-up .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pc-up{from{opacity:0;transform:translateY(12px)}}
+.pc-note p{margin:0;font-size:13.5px;line-height:1.5;color:var(--body)}
+.pc-note a{color:var(--navy)}
+.pc-note-btns{display:flex;gap:8px;flex-shrink:0}
+.pc-note-btns button{min-width:84px;height:40px;padding:0 14px;border:1px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);font:600 11.5px/1 'Jost',sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.pc-note-btns button:active{transform:scale(.96);transition-duration:.08s}
+.pc-panel{margin:auto;max-width:440px;width:calc(100% - 32px);border:0;border-radius:16px;padding:26px 24px 22px;box-shadow:0 24px 70px rgba(7,16,31,.3)}
+.pc-panel::backdrop{background:rgba(7,16,31,.45)}
+.pc-panel h2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;color:var(--navy);margin:0 0 10px}
+.pc-panel p{font-size:14.5px;line-height:1.6;color:var(--body);margin:0 0 14px}
+.pc-panel .pc-gpc{padding:12px 14px;border-radius:10px;background:var(--stone)}
+.pc-opt{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--navy);cursor:pointer}
+.pc-opt input{margin-top:3px;accent-color:var(--navy)}
+.pc-small{font-size:12.5px!important;color:var(--mute)!important;margin-top:6px!important}
+.pc-btns{display:flex;gap:10px;margin-top:8px}
+.pc-btns .btn{flex:1;text-align:center}
+@media(max-width:600px){
+  .pc-note{bottom:calc(74px + env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:10px}
+  .pc-note-btns button{flex:1}
+}
 </style>
 </head>
 <body>
@@ -2626,8 +2649,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <p><strong>How long we keep it.</strong> We keep chat information while it helps us answer families, improve Athena and our website, and meet our legal obligations. To have a conversation deleted, contact us with the approximate date and time you chatted.</p>
         <p><strong>Please be careful what you share.</strong> Athena cannot enroll students, book tours, or make commitments on our behalf, and its answers may be wrong. Please do not share sensitive information, especially about a child. For anything important, contact us at (323) 822-7900 or info@westhollywoodschool.com.</p>
 
-        <h2>Cookies &amp; Do Not Track</h2>
-        <p>This website does not use advertising or tracking cookies. The chat uses your browser&rsquo;s session storage to keep your conversation as you move between pages, and it is cleared when you close the tab. We do not track visitors across other websites, so we do not respond differently to Do Not Track signals, and we are not aware of third parties doing so through this site.</p>
+        <h2 id="cookies">Cookies, Ads &amp; Your Choices</h2>
+        <p>We use cookies and similar tools from Google and Meta to see how visitors find and use our website and to show our ads to people who have visited. These companies may collect information such as the pages you view, your device, and your IP address, under their own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> and <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta</a> privacy policies.</p>
+        <p><strong>Opting out.</strong> You can opt out of sharing for ads at any time with the <a href="/privacy#cookies" data-privacy-choices>Your Privacy Choices</a> link at the bottom of every page. We also honor Global Privacy Control: if your browser sends it, we treat it as a request not to sell or share your information. The chat uses your browser&rsquo;s session storage to keep your conversation as you move between pages, and it is cleared when you close the tab.</p>
 
         <h2>Student &amp; Children&rsquo;s Privacy</h2>
         <p>Our forms and chat are intended for parents, guardians, and adult students. We handle student information in line with the Family Educational Rights and Privacy Act (FERPA) and California student-privacy laws. If you believe a child under 13 has shared personal information with us, contact us and we will delete it.</p>
@@ -2813,6 +2837,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
           <a href="/privacy">Privacy Policy</a>
           <a href="/terms">Terms of Use</a>
           <a href="/accessibility">Accessibility</a>
+          <a href="/privacy#cookies" data-privacy-choices>Your Privacy Choices</a>
         </nav>
       </div>
       <div class="socials">
