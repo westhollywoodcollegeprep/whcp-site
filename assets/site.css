@@ -862,10 +862,8 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
 @media(min-width:601px) and (min-height:521px){
   .masthead .wrap{transition:height .35s cubic-bezier(.2,.8,.2,1)}
   .masthead .crest{transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1)}
-  .masthead .wordmark span.accred-line{transition:opacity .25s,max-height .35s;max-height:14px;overflow:hidden}
   .masthead.scrolled .wrap{height:74px}
   .masthead.scrolled .crest{width:52px;height:52px}
-  .masthead.scrolled .wordmark span.accred-line{opacity:0;max-height:0;margin-top:0}
 }
 /* every clickable card answers the mouse the same way */
 @media(hover:hover){
