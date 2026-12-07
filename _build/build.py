@@ -108,7 +108,7 @@ CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
        "base-uri 'self'; object-src 'none'; upgrade-insecure-requests")
 # Ads and traffic measurement. Fill these in to switch tracking on; empty means nothing loads.
 META_PIXEL_ID = ''   # Meta (Facebook/Instagram) Pixel ID, digits only
-GA4_ID = ''          # Google Analytics 4 measurement ID, like G-XXXXXXXXXX
+GA4_ID = 'G-9JB6RXJQ1P'          # Google Analytics 4 measurement ID, like G-XXXXXXXXXX
 GADS_ID = ''         # optional Google Ads tag, like AW-XXXXXXXXX
 if GA4_ID or GADS_ID:
     CSP = (CSP.replace("script-src 'self'", "script-src 'self' https://www.googletagmanager.com")

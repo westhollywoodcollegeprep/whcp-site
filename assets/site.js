@@ -223,7 +223,7 @@
    California-style opt-out: measurement runs unless the visitor opts out here or their browser sends
    Global Privacy Control (GPC), which we always honor. Nothing loads until IDs are set in build.py. */
 (function(){
-  var T={"meta": "", "ga": "", "ads": ""}, KEY='whcp-privacy';
+  var T={"meta": "", "ga": "G-9JB6RXJQ1P", "ads": ""}, KEY='whcp-privacy';
   function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
   function set(v){try{localStorage.setItem(KEY,v)}catch(e){}}
   var gpc=navigator.globalPrivacyControl===true, choice=get(), out=gpc||choice==='out', on=!!(T.meta||T.ga||T.ads);
