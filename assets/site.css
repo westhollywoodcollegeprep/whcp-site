@@ -856,6 +856,29 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
 .pillar-col h3,.val h3,.pcard-body h3,.home-why h3,.job h3,.tbl-title,.give-custom h3{font-size:var(--fs-card)}
 .aside-card h3,.rows .row h3{font-size:var(--fs-label)}
 
+
+/* ===== Desktop polish ===== */
+/* header tightens once you scroll, returns at the top */
+@media(min-width:601px) and (min-height:521px){
+  .masthead .wrap{transition:height .35s cubic-bezier(.2,.8,.2,1)}
+  .masthead .crest{transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1)}
+  .masthead .wordmark span.accred-line{transition:opacity .25s,max-height .35s;max-height:14px;overflow:hidden}
+  .masthead.scrolled .wrap{height:74px}
+  .masthead.scrolled .crest{width:52px;height:52px}
+  .masthead.scrolled .wordmark span.accred-line{opacity:0;max-height:0;margin-top:0}
+}
+/* every clickable card answers the mouse the same way */
+@media(hover:hover){
+  .pillar-col{transition:box-shadow .3s}
+  .pillar-col:hover{box-shadow:inset 0 2px 0 var(--navy)}
+  .pillar-col h3{transition:color .2s}
+  .pillar-col:hover h3{color:var(--brass)}
+  .pillar-col .tlink,.pcard .tlink{transition:color .2s,border-color .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+  .pillar-col:hover .tlink,.pcard:hover .tlink{transform:translateX(4px);color:var(--brass);border-color:var(--navy)}
+}
+/* home hero: slide dots clear the Athena button */
+@media(min-width:601px){.hero-ind{right:120px}}
+
 /* ===== Phones: built for the thumb, not a shrunk desktop ===== */
 .mbar{display:none}
 .accred-svg{display:none}
