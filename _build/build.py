@@ -186,6 +186,7 @@ class Images:
 # --------------------------------------------------------------------------
 def load_source():
     s = (BUILD / 'source.html').read_text(encoding='utf-8')
+    s = s.replace('<span data-year>2026</span>', '<span data-year>%d</span>' % __import__('datetime').date.today().year)
     css = re.search(r'<style>(.*?)</style>', s, re.S).group(1)
     head = s[:s.find('<style>')]
     body = s[s.find('<body>') + 6:]

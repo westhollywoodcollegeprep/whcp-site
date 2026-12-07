@@ -264,3 +264,6 @@
     document.body.appendChild(n);
   }
 })();
+
+/* footer year follows the visitor's calendar, so it turns over at midnight on New Year's without a rebuild */
+(function(){var y=String(new Date().getFullYear());document.querySelectorAll('[data-year]').forEach(function(e){if(e.textContent!==y)e.textContent=y})})();
