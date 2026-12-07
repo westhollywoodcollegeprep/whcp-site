@@ -890,11 +890,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
 @media(min-width:1025px) and (max-width:1366px){.masthead .mainnav>li>a{padding:10px 8px}}
 .btn--give{background:linear-gradient(100deg,#C9A227 0%,#F2C94C 50%,#C9A227 100%);border-color:#C9A227;color:var(--navy-deep);transition:filter .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .btn--give:hover{filter:brightness(1.08);color:var(--navy-deep);background:linear-gradient(100deg,#C9A227 0%,#F2C94C 50%,#C9A227 100%)}
+@media(min-width:961px){.mast-actions .btn--give{display:none}.masthead.scrolled .mast-actions .btn--give{display:inline-flex;animation:give-in .35s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes give-in{from{opacity:0;transform:translateY(-4px)}}
 @media(max-width:600px){
   .mast-actions .btn--give{display:none}
   .mbar a{gap:5px;font-size:13px}
-  .mbar .mbar-give{color:#9A7209}
-  .mbar .mbar-give svg{stroke:#B8860B;fill:rgba(242,201,76,.25)}
+  .mbar{grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr)!important}
+  .mbar .mbar-give{background:linear-gradient(100deg,#C9A227 0%,#F2C94C 50%,#C9A227 100%);color:var(--navy-deep);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:12.5px}
+  .mbar .mbar-give:active{filter:brightness(.95);background:linear-gradient(100deg,#C9A227 0%,#F2C94C 50%,#C9A227 100%)}
 }
 
 /* ===== Phones: built for the thumb, not a shrunk desktop ===== */
@@ -1180,7 +1183,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
 <nav class="mbar" aria-label="Quick actions">
   <a href="tel:+13238227900"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>Call</a>
   <a href="/contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Tour</a>
-  <a class="mbar-give" href="/giving"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Give</a>
+  <a class="mbar-give" href="/giving">Give</a>
   <a class="mbar-go" href="/admissions">Apply</a>
 </nav>
 
