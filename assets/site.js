@@ -243,8 +243,8 @@
     d=document.createElement('dialog');d.id='pc-panel';d.className='pc-panel';d.setAttribute('aria-labelledby','pc-h');
     var cur=out?'out':'in';
     d.innerHTML='<form method="dialog"><h2 id="pc-h">Your Privacy Choices</h2>'+
-      (gpc?'<p class="pc-gpc">Your browser&rsquo;s privacy signal (Global Privacy Control) is on, so we are honoring it: we do not share your information for ads.</p>':
-      '<p>We use cookies to see how families find and use our site, and to show our ads to people who visited. You can opt out of sharing for ads at any time.</p>'+
+      (gpc?'<p class="pc-gpc">Your browser&rsquo;s privacy setting is on, so we&rsquo;re honoring it and not sharing your information.</p>':
+      '<p>This site uses cookies to improve your experience. You can change your choice at any time.</p>'+
       '<label class="pc-opt"><input type="radio" name="pc" value="in"'+(cur==='in'?' checked':'')+'> Allow</label>'+
       '<label class="pc-opt"><input type="radio" name="pc" value="out"'+(cur==='out'?' checked':'')+'> Do not sell or share my personal information</label>')+
       '<p class="pc-small">See our <a href="/privacy#cookies">Privacy Policy</a>.</p>'+
