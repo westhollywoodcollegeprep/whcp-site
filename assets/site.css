@@ -894,6 +894,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   .mast-actions .btn--give{display:none}
   .mbar a{gap:5px;font-size:13px}
   .mbar{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .mbar .mbar-give{font-weight:600;background:linear-gradient(100deg,#B8860B 0%,#E0B12E 30%,#F2C94C 50%,#E0B12E 70%,#B8860B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .mbar .mbar-give svg{stroke:url(#mbg)}
+  .mbar .mbar-give:active{background:linear-gradient(100deg,#B8860B 0%,#E0B12E 30%,#F2C94C 50%,#E0B12E 70%,#B8860B 100%);-webkit-background-clip:text;background-clip:text}
 }
 
 /* ===== Phones: built for the thumb, not a shrunk desktop ===== */
