@@ -381,8 +381,8 @@ main p a:not([class]):hover,main p a:not([class]):focus-visible{background-size:
 .sup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .sup-grid .pcard figure{aspect-ratio:16/10}
 .sup-grid .pcard-body{padding:24px 24px 28px}
-.sup-grid .pcard-body h3{font-size:21px}
-.sup-grid .pcard-body p{font-size:13.5px;margin-bottom:20px}
+.sup-grid .pcard-body h3{font-size:var(--fs-card)}
+.sup-grid .pcard-body p{font-size:var(--fs-small);margin-bottom:20px}
 
 /* ----- Quote band ----- */
 .quoteband{text-align:center}
@@ -836,6 +836,30 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   .wordmark strong{font-size:15px}
   .wordmark span{font-size:12px}
 }
+
+
+/* ===== Type scale & shared spacing (one standard for every page) =====
+   lead 17 / body 16 / small 14.5 / fine 13 · card titles 24 · labels 11 */
+:root{--fs-lead:17px;--fs-body:16px;--fs-small:14.5px;--fs-fine:13px;--fs-card:24px;--fs-label:11px}
+.h2--grid{margin-bottom:44px}
+.mb-lg{margin-bottom:34px}
+.note-small{font-size:var(--fs-small)}
+/* cards in a row: their "Explore / Learn more" links always line up at the bottom */
+.pcard{display:flex;flex-direction:column}
+.pcard-body{flex:1;display:flex;flex-direction:column}
+.pcard-body > .tlink:last-child{margin-top:auto;align-self:flex-start}
+.pillar-col{display:flex;flex-direction:column}
+.pillar-col > .tlink:last-child{margin-top:auto;align-self:flex-start}
+.btn{line-height:21px}
+.btn--sm{line-height:19px}
+.phero p,.intro-copy p,.about-grid p,.lead{font-size:var(--fs-lead);line-height:1.8}
+.legal p,.prose p,.home-why p,.faq p,.panel p,.rows .row p,.give-custom p,.rd-q{font-size:var(--fs-body)}
+.pillar-col p,.val p,.pcard-body p,.aside-card p,.step p{font-size:var(--fs-small);line-height:1.7}
+.pillar-col{text-decoration:none}
+.pillar-col p{margin-bottom:18px}
+.legal .updated{font-size:var(--fs-fine)}
+.pillar-col h3,.val h3,.pcard-body h3,.home-why h3,.job h3,.tbl-title,.give-custom h3{font-size:var(--fs-card)}
+.aside-card h3,.rows .row h3{font-size:var(--fs-label)}
 
 /* ===== Phones: built for the thumb, not a shrunk desktop ===== */
 .mbar{display:none}
@@ -1399,7 +1423,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
     <div class="wrap">
       <div class="visit-grid">
         <div>
-          <h2 class="h2" style="margin-bottom:36px">Visit Us</h2>
+          <h2 class="h2 h2--grid">Visit Us</h2>
           <div class="rows">
             <div class="row"><h3>Address</h3><p>1317 N. Crescent Heights Blvd.<br>West Hollywood, CA 90046</p></div>
             <div class="row row--half"><h3>Telephone</h3><p><a href="tel:+13238227900">(323) 822-7900</a></p></div>
@@ -1435,9 +1459,9 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <figure class="about-brand"><span class="about-brand-mark" role="img" aria-label="West Hollywood College Preparatory School seal"></span></figure>
         <div>
           <span class="eyebrow">Our School</span>
-          <h2 class="h2" style="margin-bottom:22px">Overview</h2>
-          <p style="margin-bottom:18px;font-size:16.5px;line-height:1.9">West Hollywood College Preparatory School (WHCP) is a private, nonprofit Pre&#8209;school through 12th grade center of learning located in the heart of West Hollywood, California.</p>
-          <p style="margin-bottom:34px;font-size:16.5px;line-height:1.9">At WHCP, we emphasize achievement in math, language arts, and science. Students learn in a supportive environment with small classes, enjoy a superb curriculum and faculty, and are encouraged to participate in civic and community life.</p>
+          <h2 class="h2 h2--grid">Overview</h2>
+          <p>West Hollywood College Preparatory School (WHCP) is a private, nonprofit Pre&#8209;school through 12th grade center of learning located in the heart of West Hollywood, California.</p>
+          <p class="mb-lg">At WHCP, we emphasize achievement in math, language arts, and science. Students learn in a supportive environment with small classes, enjoy a superb curriculum and faculty, and are encouraged to participate in civic and community life.</p>
           <div class="rows">
             <div class="row" style="grid-template-columns:1fr auto"><p style="font-weight:400;color:var(--navy)">Early Childhood Education</p><a class="tlink" href="/early-childhood">View</a></div>
             <div class="row" style="grid-template-columns:1fr auto"><p style="font-weight:400;color:var(--navy)">Elementary School</p><a class="tlink" href="/elementary">View</a></div>
@@ -1454,19 +1478,19 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec sec--stone">
     <div class="wrap">
       <span class="eyebrow">Explore</span>
-      <h2 class="h2" style="margin-bottom:48px">Learn More About Us</h2>
+      <h2 class="h2 h2--grid">Learn More About Us</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/principals-message" style="text-decoration:none;display:block;cursor:pointer">
+        <a class="pillar-col" href="/principals-message">
           <h3>Principal&rsquo;s Message</h3>
           <p style="margin-bottom:22px">A personal welcome from our school principal, sharing the vision and values that make WHCP unique.</p>
           <span class="tlink">Read the Message</span>
         </a>
-        <a class="pillar-col" href="/mission" style="text-decoration:none;display:block;cursor:pointer">
+        <a class="pillar-col" href="/mission">
           <h3>Mission &amp; Goals</h3>
           <p style="margin-bottom:22px">Our guiding principles and the academic goals that shape the WHCP learning experience every day.</p>
           <span class="tlink">Our Mission</span>
         </a>
-        <a class="pillar-col" href="/careers" style="text-decoration:none;display:block;cursor:pointer">
+        <a class="pillar-col" href="/careers">
           <h3>Careers</h3>
           <p style="margin-bottom:22px">Join our team. Explore open positions and become part of the WHCP faculty and staff.</p>
           <span class="tlink">Open Positions</span>
@@ -1489,7 +1513,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
     <div class="wrap" style="max-width:860px">
       <img class="principal-portrait" src="data:image/webp;base64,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" alt="Dr. Elina Dvorskaya, Principal" loading="lazy">
       <span class="eyebrow">From the Principal</span>
-      <h2 class="h2" style="margin-bottom:28px">Welcome to WHCP</h2>
+      <h2 class="h2 h2--grid">Welcome to WHCP</h2>
       <div class="prose">
         <p>Welcome to West Hollywood College Preparatory School. Our school stands as a beacon of educational excellence in the heart of West Hollywood, providing students from Pre&#8209;school through 12th grade with the tools, knowledge, and values they need to thrive in a rapidly changing world.</p>
         <p>At WHCP, we believe that every child deserves a personalized education that honors their unique strengths and feeds their curiosity. Our small class sizes are intentional. They allow our outstanding faculty to build genuine relationships with every student and tailor instruction to meet each learner where they are.</p>
@@ -1523,7 +1547,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec sec--stone" style="padding-top:88px">
     <div class="wrap">
       <span class="eyebrow">What We Value</span>
-      <h2 class="h2" style="margin-bottom:52px">Four Commitments</h2>
+      <h2 class="h2 h2--grid">Four Commitments</h2>
       <div class="val-grid">
         <div class="val"><h3>Academic Excellence</h3><p>We hold our students to the highest academic standards, with a rigorous curriculum that emphasizes critical thinking, problem-solving, and a deep love of learning, especially in math and the sciences.</p></div>
         <div class="val"><h3>Personalized Learning</h3><p>Small class sizes ensure that every student receives individualized attention. Our teachers know each student by name and tailor instruction to support their unique needs and aspirations.</p></div>
@@ -1535,7 +1559,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec">
     <div class="wrap" style="max-width:920px">
       <span class="eyebrow">Strategic Goals</span>
-      <h2 class="h2" style="margin-bottom:40px">What We Strive For</h2>
+      <h2 class="h2 h2--grid">What We Strive For</h2>
       <div class="rows">
         <div class="row"><div class="num">1</div><div><div class="row-title">College Readiness for Every Student</div><p>Ensure that every WHCP graduate is academically prepared and personally confident to succeed at a four-year university or the post-secondary path of their choice.</p></div></div>
         <div class="row"><div class="num">2</div><div><div class="row-title">Academic Excellence</div><p>Maintain our reputation as a leader in math, language arts, and science education, preparing students for success in college and beyond.</p></div></div>
@@ -1558,7 +1582,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec">
     <div class="wrap" style="max-width:920px">
       <span class="eyebrow">Open Positions</span>
-      <h2 class="h2" style="margin-bottom:24px">Current Openings</h2>
+      <h2 class="h2 h2--grid">Current Openings</h2>
       <div class="jobs">
         <div class="job">
           <div><h3>Mathematics Teacher (Middle/High School)</h3><div class="meta">Part-Time &nbsp;&middot;&nbsp; West Hollywood, CA &nbsp;&middot;&nbsp; Strong math and science background preferred</div></div>
@@ -1731,14 +1755,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/elementary" style="text-decoration:none;display:block"><h3>Elementary School</h3><p style="margin-bottom:18px">Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/middle-high" style="text-decoration:none;display:block"><h3>Middle &amp; High School</h3><p style="margin-bottom:18px">College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/after-school" style="text-decoration:none;display:block"><h3>After School Programs</h3><p style="margin-bottom:18px">Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/individual" style="text-decoration:none;display:block"><h3>Individual Programs</h3><p style="margin-bottom:18px">One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/tutoring" style="text-decoration:none;display:block"><h3>Tutoring Center</h3><p style="margin-bottom:18px">All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/international" style="text-decoration:none;display:block"><h3>International Students</h3><p style="margin-bottom:18px">F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/elementary"><h3>Elementary School</h3><p>Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/middle-high"><h3>Middle &amp; High School</h3><p>College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/after-school"><h3>After School Programs</h3><p>Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/individual"><h3>Individual Programs</h3><p>One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/tutoring"><h3>Tutoring Center</h3><p>All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/international"><h3>International Students</h3><p>F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -1801,14 +1825,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/early-childhood" style="text-decoration:none;display:block"><h3>Early Childhood</h3><p style="margin-bottom:18px">Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/middle-high" style="text-decoration:none;display:block"><h3>Middle &amp; High School</h3><p style="margin-bottom:18px">College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/after-school" style="text-decoration:none;display:block"><h3>After School Programs</h3><p style="margin-bottom:18px">Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/individual" style="text-decoration:none;display:block"><h3>Individual Programs</h3><p style="margin-bottom:18px">One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/tutoring" style="text-decoration:none;display:block"><h3>Tutoring Center</h3><p style="margin-bottom:18px">All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/international" style="text-decoration:none;display:block"><h3>International Students</h3><p style="margin-bottom:18px">F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/early-childhood"><h3>Early Childhood</h3><p>Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/middle-high"><h3>Middle &amp; High School</h3><p>College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/after-school"><h3>After School Programs</h3><p>Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/individual"><h3>Individual Programs</h3><p>One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/tutoring"><h3>Tutoring Center</h3><p>All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/international"><h3>International Students</h3><p>F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -1875,14 +1899,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/early-childhood" style="text-decoration:none;display:block"><h3>Early Childhood</h3><p style="margin-bottom:18px">Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/elementary" style="text-decoration:none;display:block"><h3>Elementary School</h3><p style="margin-bottom:18px">Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/after-school" style="text-decoration:none;display:block"><h3>After School Programs</h3><p style="margin-bottom:18px">Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/individual" style="text-decoration:none;display:block"><h3>Individual Programs</h3><p style="margin-bottom:18px">One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/tutoring" style="text-decoration:none;display:block"><h3>Tutoring Center</h3><p style="margin-bottom:18px">All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/international" style="text-decoration:none;display:block"><h3>International Students</h3><p style="margin-bottom:18px">F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/early-childhood"><h3>Early Childhood</h3><p>Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/elementary"><h3>Elementary School</h3><p>Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/after-school"><h3>After School Programs</h3><p>Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/individual"><h3>Individual Programs</h3><p>One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/tutoring"><h3>Tutoring Center</h3><p>All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/international"><h3>International Students</h3><p>F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -1943,14 +1967,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/early-childhood" style="text-decoration:none;display:block"><h3>Early Childhood</h3><p style="margin-bottom:18px">Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/elementary" style="text-decoration:none;display:block"><h3>Elementary School</h3><p style="margin-bottom:18px">Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/middle-high" style="text-decoration:none;display:block"><h3>Middle &amp; High School</h3><p style="margin-bottom:18px">College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/individual" style="text-decoration:none;display:block"><h3>Individual Programs</h3><p style="margin-bottom:18px">One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/tutoring" style="text-decoration:none;display:block"><h3>Tutoring Center</h3><p style="margin-bottom:18px">All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/international" style="text-decoration:none;display:block"><h3>International Students</h3><p style="margin-bottom:18px">F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/early-childhood"><h3>Early Childhood</h3><p>Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/elementary"><h3>Elementary School</h3><p>Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/middle-high"><h3>Middle &amp; High School</h3><p>College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/individual"><h3>Individual Programs</h3><p>One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/tutoring"><h3>Tutoring Center</h3><p>All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/international"><h3>International Students</h3><p>F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -2010,14 +2034,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/early-childhood" style="text-decoration:none;display:block"><h3>Early Childhood</h3><p style="margin-bottom:18px">Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/elementary" style="text-decoration:none;display:block"><h3>Elementary School</h3><p style="margin-bottom:18px">Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/middle-high" style="text-decoration:none;display:block"><h3>Middle &amp; High School</h3><p style="margin-bottom:18px">College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/after-school" style="text-decoration:none;display:block"><h3>After School Programs</h3><p style="margin-bottom:18px">Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/tutoring" style="text-decoration:none;display:block"><h3>Tutoring Center</h3><p style="margin-bottom:18px">All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/international" style="text-decoration:none;display:block"><h3>International Students</h3><p style="margin-bottom:18px">F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/early-childhood"><h3>Early Childhood</h3><p>Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/elementary"><h3>Elementary School</h3><p>Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/middle-high"><h3>Middle &amp; High School</h3><p>College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/after-school"><h3>After School Programs</h3><p>Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/tutoring"><h3>Tutoring Center</h3><p>All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/international"><h3>International Students</h3><p>F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -2086,14 +2110,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/early-childhood" style="text-decoration:none;display:block"><h3>Early Childhood</h3><p style="margin-bottom:18px">Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/elementary" style="text-decoration:none;display:block"><h3>Elementary School</h3><p style="margin-bottom:18px">Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/middle-high" style="text-decoration:none;display:block"><h3>Middle &amp; High School</h3><p style="margin-bottom:18px">College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/after-school" style="text-decoration:none;display:block"><h3>After School Programs</h3><p style="margin-bottom:18px">Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/individual" style="text-decoration:none;display:block"><h3>Individual Programs</h3><p style="margin-bottom:18px">One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/international" style="text-decoration:none;display:block"><h3>International Students</h3><p style="margin-bottom:18px">F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/early-childhood"><h3>Early Childhood</h3><p>Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/elementary"><h3>Elementary School</h3><p>Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/middle-high"><h3>Middle &amp; High School</h3><p>College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/after-school"><h3>After School Programs</h3><p>Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/individual"><h3>Individual Programs</h3><p>One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/international"><h3>International Students</h3><p>F-1 and I-20 support, year-round enrollment.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -2159,14 +2183,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec more-programs">
     <div class="wrap">
       <span class="eyebrow">Programs</span>
-      <h2 class="h2" style="margin-bottom:44px">Explore Other Programs</h2>
+      <h2 class="h2 h2--grid">Explore Other Programs</h2>
       <div class="pillar-grid">
-        <a class="pillar-col" href="/early-childhood" style="text-decoration:none;display:block"><h3>Early Childhood</h3><p style="margin-bottom:18px">Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/elementary" style="text-decoration:none;display:block"><h3>Elementary School</h3><p style="margin-bottom:18px">Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/middle-high" style="text-decoration:none;display:block"><h3>Middle &amp; High School</h3><p style="margin-bottom:18px">College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/after-school" style="text-decoration:none;display:block"><h3>After School Programs</h3><p style="margin-bottom:18px">Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/individual" style="text-decoration:none;display:block"><h3>Individual Programs</h3><p style="margin-bottom:18px">One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
-        <a class="pillar-col" href="/tutoring" style="text-decoration:none;display:block"><h3>Tutoring Center</h3><p style="margin-bottom:18px">All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/early-childhood"><h3>Early Childhood</h3><p>Play-based pre-school for ages 2&ndash;4 and Kindergarten.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/elementary"><h3>Elementary School</h3><p>Grades 1&ndash;5 in small classes where every child is known.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/middle-high"><h3>Middle &amp; High School</h3><p>College-preparatory Grades 6&ndash;12.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/after-school"><h3>After School Programs</h3><p>Supervised study, enrichment, and care until 5:00 PM.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/individual"><h3>Individual Programs</h3><p>One-on-one learning built around each student.</p><span class="tlink">Learn More</span></a>
+        <a class="pillar-col" href="/tutoring"><h3>Tutoring Center</h3><p>All subjects and SAT/ACT prep with professional tutors.</p><span class="tlink">Learn More</span></a>
       </div>
     </div>
   </section>
@@ -2228,14 +2252,14 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         </table>
       </div>
 
-      <p style="font-size:14px;margin-top:26px;color:var(--mute)">*Annual tuition for Grades 1&ndash;12 reflects the one-payment plan and is based on a 10-month school year. The 2 Years&ndash;Kindergarten annual tuition is based on a 12-month school year. A siblings discount is available. For more information on payment plans, please <a href="/contact" style="color:var(--navy);border-bottom:1px solid var(--brass-line);text-decoration:none">contact us</a>.</p>
+      <p class="note-small" style="margin-top:26px;color:var(--mute)">*Annual tuition for Grades 1&ndash;12 reflects the one-payment plan and is based on a 10-month school year. The 2 Years&ndash;Kindergarten annual tuition is based on a 12-month school year. A siblings discount is available. For more information on payment plans, please <a href="/contact" style="color:var(--navy);border-bottom:1px solid var(--brass-line);text-decoration:none">contact us</a>.</p>
     </div>
   </section>
 
   <section class="sec" id="faq">
     <div class="wrap" style="max-width:860px">
       <span class="eyebrow">Questions</span>
-      <h2 class="h2" style="margin-bottom:34px">Frequently Asked Questions</h2>
+      <h2 class="h2 h2--grid">Frequently Asked Questions</h2>
       <div class="faq-list">
         <details class="faq"><summary>What ages and grades does WHCP serve?</summary><p>WHCP serves Pre&#8209;school (ages 2&ndash;4) and Kindergarten (age 5) in our Early Childhood program, Elementary School for Grades 1&ndash;5, and Middle &amp; High School for Grades 6&ndash;12, all on one campus in West Hollywood.</p></details>
         <details class="faq"><summary>Is WHCP accredited?</summary><p>Yes. West Hollywood College Preparatory School is accredited by the Western Association of Schools and Colleges (WASC).</p></details>
@@ -2254,7 +2278,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec">
     <div class="wrap">
       <span class="eyebrow">Apply Now</span>
-      <h2 class="h2" style="margin-bottom:54px">Begin Your Application</h2>
+      <h2 class="h2 h2--grid">Begin Your Application</h2>
       <div class="visit-grid">
         <div class="formcard">
           <form id="admissions-form" action="https://formspree.io/f/mzepvrlj" method="POST">
@@ -2323,7 +2347,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   <section class="sec sec--stone">
     <div class="wrap">
       <span class="eyebrow">2026&ndash;2027 School Year</span>
-      <h2 class="h2" style="margin-bottom:40px">Observed Holidays &amp; Important Dates</h2>
+      <h2 class="h2 h2--grid">Observed Holidays &amp; Important Dates</h2>
 
       <div class="calendar-sheet" aria-label="2026-2027 school calendar">
         <div class="calendar-intro">
@@ -2391,7 +2415,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
       <div class="visit-grid">
         <div>
           <span class="eyebrow">Send a Message</span>
-          <h2 class="h2" style="margin-bottom:36px">Get in Touch</h2>
+          <h2 class="h2 h2--grid">Get in Touch</h2>
           <div class="formcard">
             <form id="contact-form" action="https://formspree.io/f/mzepvrlj" method="POST">
               <input type="hidden" name="_subject" value="New Contact Message — WHCP">
@@ -2435,7 +2459,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         </div>
         <div>
           <span class="eyebrow">Visit Us</span>
-          <h2 class="h2" style="margin-bottom:36px">Our Campus</h2>
+          <h2 class="h2 h2--grid">Our Campus</h2>
           <div class="rows" style="margin-bottom:40px">
             <div class="row"><h3>Address</h3><p>1317 N. Crescent Heights Blvd.<br>West Hollywood, CA 90046</p></div>
             <div class="row row--half"><h3>Telephone</h3><p><a href="tel:+13238227900">(323) 822-7900</a></p></div>
@@ -2473,7 +2497,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <span class="eyebrow">Leadership</span>
         <h2>Student Government</h2>
         <p>Middle and High School students in grades 6&ndash;12 can serve as student body leaders in WHCP's Student Government, hosting activities and fundraisers throughout the year under a faculty advisor.</p>
-        <p style="color:rgba(255,255,255,.55);font-size:14px">Past activities include a bake sale for Breast Cancer Awareness, the Halloween Potluck Party, the Thanksgiving Celebration &amp; Show, and a bake sale benefiting the Lange Foundation animal shelter.</p>
+        <p class="note-small" style="color:rgba(255,255,255,.55)">Past activities include a bake sale for Breast Cancer Awareness, the Halloween Potluck Party, the Thanksgiving Celebration &amp; Show, and a bake sale benefiting the Lange Foundation animal shelter.</p>
       </div>
 
       <span class="eyebrow">Giving Back</span>
@@ -2570,7 +2594,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <span class="eyebrow">PTO</span>
         <h2>Parent Teacher Organization</h2>
         <p>WHCP's Parent Teacher Organization meets regularly to discuss ways for parents to enhance the quality of, and resources for, student life and learning. We invite you to become a PTO leader, organizing school projects, events, and fundraisers and bringing other parents and teachers on board to support your work.</p>
-        <p style="color:rgba(255,255,255,.55);font-size:14px">To attend our next PTO meeting, please contact us.</p>
+        <p class="note-small" style="color:rgba(255,255,255,.55)">To attend our next PTO meeting, please contact us.</p>
         <a class="btn btn--gold" href="/contact">Contact Us</a>
       </div>
 

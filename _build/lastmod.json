@@ -1,71 +1,71 @@
 {
  "about": {
-  "date": "2026-12-06",
-  "hash": "a5ccf769e2321f21677928c8b426535c4594e89a"
+  "date": "2026-12-07",
+  "hash": "2896017ebba137f2b4857fa908eb77d9a3a07609"
  },
  "accessibility": {
   "date": "2026-12-06",
   "hash": "c45942e61799c74a56f0bd683f9234cb44e94753"
  },
  "admissions": {
-  "date": "2026-12-06",
-  "hash": "9d3c5acebd4df45a13fbf48ad5f43bd9015766c6"
+  "date": "2026-12-07",
+  "hash": "85cac7405ddfcd114187a7cdcd13ea7a06befd50"
  },
  "after-school": {
-  "date": "2026-12-06",
-  "hash": "d13029110aa95d34b121a7dfb53f377ff4a65941"
+  "date": "2026-12-07",
+  "hash": "c068b2049a91f5504087c07577f6536486cfb99f"
  },
  "calendar": {
-  "date": "2026-12-06",
-  "hash": "8063a5424028bd694ce24cebcdbfa39a68b6f4c9"
+  "date": "2026-12-07",
+  "hash": "75cbd35e23274d89df999df81a647ef84b9c759a"
  },
  "careers": {
-  "date": "2026-12-06",
-  "hash": "2fc8a03c680fb866065456b97ea69c47b1eb921c"
+  "date": "2026-12-07",
+  "hash": "576c96cba35fac69bbf0371e45c228aa127f5bfc"
  },
  "contact": {
-  "date": "2026-12-06",
-  "hash": "cc8d0c3d08ba8bff6a1bb137ce8f9d67c2b26243"
+  "date": "2026-12-07",
+  "hash": "2f9f496c3ad363181ca6735e06f1f4ceeb1deca3"
  },
  "early-childhood": {
-  "date": "2026-12-06",
-  "hash": "04a72f1ee595636528c9d61c3f4d4ea42160a96b"
+  "date": "2026-12-07",
+  "hash": "a2a33347f9f3940d01ff201ad4ca5d5832b421ec"
  },
  "elementary": {
-  "date": "2026-12-06",
-  "hash": "d6326dcc8696661ac42385278da96fb1e0c0798b"
+  "date": "2026-12-07",
+  "hash": "867d51873331a529920473e760389a443b10f31d"
  },
  "giving": {
   "date": "2026-11-18",
   "hash": "0849be345cfed35e1489b9e71fb6189094dc2cfe"
  },
  "home": {
-  "date": "2026-12-06",
-  "hash": "54b88ab2f2701e71ed36bae6b2ad8f884714ee72"
+  "date": "2026-12-07",
+  "hash": "e9e70f2781e40bd5cdcbc3d18ac7986adf44b113"
  },
  "individual": {
-  "date": "2026-12-06",
-  "hash": "c7b9fd66b27f24286ffa6d12a14aee7cfcd04806"
+  "date": "2026-12-07",
+  "hash": "19f0a6b4e4fdfa6714c5da86f1e241b5fb391994"
  },
  "international": {
-  "date": "2026-12-06",
-  "hash": "667b577862a70a71aa44c748164cf93f3f2b0ac7"
+  "date": "2026-12-07",
+  "hash": "29dea600b29de8d2c83b4ed34fe7851d88cdeded"
  },
  "middle-high": {
-  "date": "2026-12-06",
-  "hash": "5cb607f4f3343934360f02ec077dee773c9cecf8"
+  "date": "2026-12-07",
+  "hash": "030b281164fb5e4fa328b5dd9160c1db01116baa"
  },
  "mission": {
-  "date": "2026-12-06",
-  "hash": "3516efc8b9d2c3b33cc1079092a1fd0e8b121de1"
+  "date": "2026-12-07",
+  "hash": "46d6d0af1540c2e8d7616aec382b35343d235ed1"
  },
  "parents": {
-  "date": "2026-12-06",
-  "hash": "f8b962b379effd8579c40505cd57db650917dc5d"
+  "date": "2026-12-07",
+  "hash": "06af99ca332ffe39ae21a43a939509b918c8ee6e"
  },
  "principals-message": {
-  "date": "2026-12-06",
-  "hash": "a2552294a706bf282fc4af531696f26b271a34d9"
+  "date": "2026-12-07",
+  "hash": "0c76dd4a02c6186fbf8b4d3e3d80914ff0c8324e"
  },
  "privacy": {
   "date": "2026-12-06",
@@ -76,8 +76,8 @@
   "hash": "a7f56441bd73b87e88a6fe512972d6423f67a802"
  },
  "students": {
-  "date": "2026-12-06",
-  "hash": "4910b2ede45e3d26af5804fe63ffb4252754282a"
+  "date": "2026-12-07",
+  "hash": "92a38946e9c102667f12aacc6b5762742430b63e"
  },
  "terms": {
   "date": "2026-12-06",
@@ -88,7 +88,7 @@
   "hash": "26e14c187011416c9c8c4df393d1fd87f00ea44e"
  },
  "tutoring": {
-  "date": "2026-12-06",
-  "hash": "3311527ae25967463e52f4447418ec36464cb66c"
+  "date": "2026-12-07",
+  "hash": "fe9465433e190d204a781d8dc73e859a07eaa092"
  }
 }

@@ -376,8 +376,8 @@ main p a:not([class]):hover,main p a:not([class]):focus-visible{background-size:
 .sup-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .sup-grid .pcard figure{aspect-ratio:16/10}
 .sup-grid .pcard-body{padding:24px 24px 28px}
-.sup-grid .pcard-body h3{font-size:21px}
-.sup-grid .pcard-body p{font-size:13.5px;margin-bottom:20px}
+.sup-grid .pcard-body h3{font-size:var(--fs-card)}
+.sup-grid .pcard-body p{font-size:var(--fs-small);margin-bottom:20px}
 
 /* ----- Quote band ----- */
 .quoteband{text-align:center}
@@ -831,6 +831,30 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
   .wordmark strong{font-size:15px}
   .wordmark span{font-size:12px}
 }
+
+
+/* ===== Type scale & shared spacing (one standard for every page) =====
+   lead 17 / body 16 / small 14.5 / fine 13 · card titles 24 · labels 11 */
+:root{--fs-lead:17px;--fs-body:16px;--fs-small:14.5px;--fs-fine:13px;--fs-card:24px;--fs-label:11px}
+.h2--grid{margin-bottom:44px}
+.mb-lg{margin-bottom:34px}
+.note-small{font-size:var(--fs-small)}
+/* cards in a row: their "Explore / Learn more" links always line up at the bottom */
+.pcard{display:flex;flex-direction:column}
+.pcard-body{flex:1;display:flex;flex-direction:column}
+.pcard-body > .tlink:last-child{margin-top:auto;align-self:flex-start}
+.pillar-col{display:flex;flex-direction:column}
+.pillar-col > .tlink:last-child{margin-top:auto;align-self:flex-start}
+.btn{line-height:21px}
+.btn--sm{line-height:19px}
+.phero p,.intro-copy p,.about-grid p,.lead{font-size:var(--fs-lead);line-height:1.8}
+.legal p,.prose p,.home-why p,.faq p,.panel p,.rows .row p,.give-custom p,.rd-q{font-size:var(--fs-body)}
+.pillar-col p,.val p,.pcard-body p,.aside-card p,.step p{font-size:var(--fs-small);line-height:1.7}
+.pillar-col{text-decoration:none}
+.pillar-col p{margin-bottom:18px}
+.legal .updated{font-size:var(--fs-fine)}
+.pillar-col h3,.val h3,.pcard-body h3,.home-why h3,.job h3,.tbl-title,.give-custom h3{font-size:var(--fs-card)}
+.aside-card h3,.rows .row h3{font-size:var(--fs-label)}
 
 /* ===== Phones: built for the thumb, not a shrunk desktop ===== */
 .mbar{display:none}
