@@ -1,0 +1,33 @@
+# Checks every update to the website against its quality standards:
+# no words split across lines or pages wider than the screen (6 screen sizes),
+# no broken links, alt text on every image, on-scale text sizes, readable contrast,
+# no "office", no em dashes in sentences, and no company names in the privacy policy.
+# A failure turns the commit red on GitHub and emails the person who pushed it.
+name: Quality check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '_build/chat-worker/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Check the site
+        run: python _build/check.py

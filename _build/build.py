@@ -1,3 +1,4 @@
+import sys
 #!/usr/bin/env python3
 """
 WHCP site builder.
@@ -556,3 +557,9 @@ def faq_schema(chunk):
 
 if __name__ == '__main__':
     main()
+    # quality gate: every build is checked against the site's standards (skip with --no-check)
+    if '--no-check' not in sys.argv:
+        import subprocess
+        r = subprocess.run([sys.executable, str(BUILD / 'check.py')] + (['--quick'] if '--quick' in sys.argv else []))
+        if r.returncode:
+            sys.exit('Build finished, but the quality check found problems. Fix them before pushing.')

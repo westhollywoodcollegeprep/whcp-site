@@ -413,6 +413,9 @@ main p a:not([class]):hover,main p a:not([class]):focus-visible{background-size:
 
 /* ----- Map & contact ----- */
 .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.visit-grid > *{min-width:0}
+@media(max-width:1100px){.visit-grid{gap:40px}}
+.signature{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--navy);margin-top:34px}
 .mapframe{border:1px solid var(--line);height:420px}
 .mapframe iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(1) contrast(1.04);transition:filter .4s}
 .mapframe:hover iframe{filter:grayscale(0)}
@@ -1565,7 +1568,7 @@ footer{background:var(--navy-deep);color:rgba(255,255,255,.55)}
         <p>We place a special emphasis on math, language arts, and science. Our graduates consistently gain admission to top colleges and universities, and they carry with them not just academic preparation, but a deep sense of civic responsibility and community engagement.</p>
         <p>I invite you to come visit our campus, meet our team, and see firsthand what makes WHCP such a special place to learn and grow. We are open for enrollment throughout the year and welcome families from all backgrounds.</p>
       </div>
-      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--navy);margin-top:34px">&mdash; WHCP Principal</p>
+      <p class="signature">&mdash; WHCP Principal</p>
     </div>
   </section>
 </div>
