@@ -1,0 +1,12 @@
+/* WHCP brand standard, shared by the website and its apps. Same values as the website (site.css). */
+:root{
+  --navy:#10233F; --navy-deep:#0A1729; --navy-soft:#1B3358;
+  --stone:#F4F2ED; --white:#FFFFFF; --line-soft:#E2DFD7;
+  --text:#3D4456; --mute:#5F6779;
+  --link:#0757A7;
+  --gold:linear-gradient(100deg,#C9A227 0%,#F2C94C 50%,#C9A227 100%); --gold-ink:#9A7209;
+  --f-mark:'Chakra Petch','Eurostile','Arial Narrow',Arial,sans-serif;  /* the school name lockup only */
+  --f-head:'Cormorant Garamond',Georgia,'Times New Roman',serif;         /* headings */
+  --f-ui:'Jost','Avenir Next','Segoe UI',Arial,sans-serif;               /* body text, buttons, labels */
+  --r-btn:12px; --r-card:16px; --r-pill:999px;
+}

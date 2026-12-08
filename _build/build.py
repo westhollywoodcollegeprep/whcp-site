@@ -267,6 +267,9 @@ def main():
                      f"src:url('/assets/fonts/{fn}') format('woff2')}}\n")
     shutil.copy(BUILD / 'fonts' / 'LICENSES.txt', ROOT / 'assets' / 'fonts' / 'LICENSES.txt')
     css = font_css + css
+    # brand.css: one shared source of fonts and colors for the website's apps (front desk tablet, staff phone, lobby board)
+    brand = font_css + (BUILD / 'brand-tokens.css').read_text(encoding='utf-8')
+    (ROOT / 'assets' / 'brand.css').write_text(brand, encoding='utf-8')
     css_v = hashlib.sha1(css.encode()).hexdigest()[:8]
     (ROOT / 'assets' / 'site.css').write_text(css, encoding='utf-8')
 

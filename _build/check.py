@@ -181,11 +181,46 @@ def check_rendered(names):
         srv.terminate()
 
 
+APPS = ['frontdesk-q7m4x2/index.html', 'frontdesk-q7m4x2/staff/index.html', 'board/index.html']
+
+
+def check_apps():
+    """The tablet, staff phone and lobby board follow the same brand standard as the website."""
+    import base64, hashlib
+    for rel in APPS:
+        path = os.path.join(ROOT, rel)
+        if not os.path.exists(path):
+            continue
+        s = open(path, encoding='utf-8').read()
+        if 'href="/assets/brand.css"' not in s:
+            fail(rel, 'does not load the shared brand file (/assets/brand.css)')
+        if re.search(r'fonts\.(googleapis|gstatic)\.com', s):
+            fail(rel, 'loads fonts from Google instead of the self-hosted brand fonts')
+        css = ''.join(re.findall(r'<style[^>]*>(.*?)</style>', s, re.S))
+        for fam in set(re.findall(r'font-family:\s*([^;}]+)', css)):
+            if not re.match(r"var\(--(display|body|mark|ios|f-mark|f-head|f-ui)\b|inherit", fam.strip()):
+                fail(rel, f'font not from the brand standard: {fam.strip()[:60]}')
+        for name in re.findall(r"--(?:display|body|mark|ios):([^;]+);", css):
+            if not name.strip().startswith('var(--f-'):
+                fail(rel, f'font variable not mapped to the brand file: {name.strip()[:60]}')
+        # security policy must list a fingerprint for every script block (rerun _build/csp_apps.py after edits)
+        meta = re.search(r'Content-Security-Policy" content="([^"]*)"', s)
+        listed = set(re.findall(r"'sha256-([^']+)'", meta.group(1))) if meta else set()
+        for m in re.finditer(r'<script>(.*?)</script>', s, re.S):
+            h = base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()
+            if h not in listed:
+                fail(rel, 'a script changed but its security fingerprint was not refreshed (run _build/csp_apps.py)')
+                break
+        if 'office' in visible_text(s).lower() and rel == 'board/index.html':
+            fail(rel, 'say "us" instead of "office"')
+
+
 def main():
     ps = pages()
     for name, s in ps:
         check_text(name, s)
         check_structure(name, s)
+    check_apps()
     if not QUICK:
         check_rendered([n for n, _ in ps])
     for w in warnings:
@@ -195,7 +230,7 @@ def main():
         for p in problems:
             print('  problem  ' + p)
         sys.exit(1)
-    print(f'Quality check passed: {len(ps)} pages' + ('' if QUICK else ', 6 screen widths') +
+    print(f'Quality check passed: {len(ps)} pages, 3 apps' + ('' if QUICK else ', 6 screen widths') +
           (f', {len(warnings)} warning(s)' if warnings else ''))
 
 

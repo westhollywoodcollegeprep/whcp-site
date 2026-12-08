@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8IPjQ6uCDbhgOw8GrgtzMMtruUx7iV+PI/By8pBC7YM=' 'sha256-1IUHjRdffBXreFyRWaBICRsg9V6pWF9XAGMEZtsmo2I='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8IPjQ6uCDbhgOw8GrgtzMMtruUx7iV+PI/By8pBC7YM=' 'sha256-1IUHjRdffBXreFyRWaBICRsg9V6pWF9XAGMEZtsmo2I='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WHCP Staff Clock</title>
 <meta name="robots" content="noindex, nofollow">
@@ -15,17 +15,15 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="icon" type="image/png" href="../icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/brand.css">
 <style>
 /* The staff phone version of the front desk time clock: same paper, navy ink and seal blue, one job per screen. */
 :root{
   color-scheme:light;
-  --paper:#F4F2ED; --card:#FFFFFF; --ink:#10233F; --soft:#5A6478; --blue:#0757A7; --sky:#E3EEFB;
+  --paper:var(--stone); --card:#FFFFFF; --ink:var(--navy); --soft:var(--mute); --blue:var(--link); --sky:#E3EEFB;
   --line:rgba(16,35,63,.18); --warn:#9A3412; --warnbg:#FDEBDD; --ok:#1E6B3A; --okbg:#E1F2E6; --tut:#5B3A8C;
-  --display:'Chakra Petch','Eurostile','Arial Narrow',Arial,sans-serif;
-  --body:'Jost','Avenir Next','Segoe UI',Arial,sans-serif;
+  --display:var(--f-head);
+  --body:var(--f-ui);
 }
 *{box-sizing:border-box}
 html,body{min-height:100%;margin:0}
@@ -41,7 +39,7 @@ h1,h2{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
 .top span{display:block;font-family:var(--display);font-weight:600;font-size:15px}
 .top small{display:block;font-size:8.5px;color:var(--soft);margin-top:3px;white-space:nowrap}
 main{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:22px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:20px}
 .hint{color:var(--soft);font-size:16px;line-height:1.45;margin:0}
 .st{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--sky);color:var(--blue);font-weight:500;font-size:16px}
 .st.in{background:var(--okbg);color:var(--ok)} .st.brk{background:var(--warnbg);color:var(--warn)}
@@ -50,16 +48,16 @@ main{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:22px}
 .btn.tut{background:var(--tut);border-color:var(--tut)}
 .btn:disabled{opacity:.55;cursor:default}
 .acts{display:flex;flex-direction:column;gap:12px}
-.input{width:100%;min-height:60px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;padding:0 16px;font-size:30px;letter-spacing:8px;font-family:var(--display)}
+.input{width:100%;min-height:60px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;padding:0 16px;font-size:30px;letter-spacing:8px;font-family:var(--display)}
 label{display:block;font-weight:500;margin-bottom:8px}
 .err{color:var(--warn);font-size:16px;min-height:1px}
 .err:empty{display:none}
-.banner{background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.45;margin:0}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.45;margin:0}
 .ok{background:var(--okbg);color:var(--ok)}
 .list{display:flex;flex-direction:column}
 .list div{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:17px}
 .list div:first-child{border-top:0}
-.sigwrap{position:relative;height:170px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;touch-action:none;margin-top:12px}
+.sigwrap{position:relative;height:170px;border:1.5px solid var(--ink);border-radius:16px;background:#fff;touch-action:none;margin-top:12px}
 .sigwrap canvas{position:absolute;inset:0;width:100%;height:100%}
 .sigwrap .line{position:absolute;left:16px;right:16px;bottom:40px;border-top:1.5px dashed var(--line);pointer-events:none}
 .sigwrap .ph{position:absolute;left:16px;bottom:12px;font-size:14px;color:var(--soft);pointer-events:none}
@@ -81,6 +79,12 @@ button:active:not(:disabled){transform:scale(.96);transition-duration:.08s}
 [aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:feel-tick .35s cubic-bezier(.34,1.56,.64,1)}
 @keyframes feel-tick{40%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){button,#app.enter > *,.done .ring,.done h1,.done p,.done .btn,[aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:none!important;transition:none!important}.done .ring path{stroke-dashoffset:0}}
+
+/* WHCP brand standard (same as the website): Cormorant headings, Jost for controls, Chakra Petch only in the school name */
+h1,h2,.big{font-weight:600;font-variant-numeric:lining-nums}
+.top b,.top span{font-family:var(--f-mark)}
+.btn,.input{font-family:var(--f-ui);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.btn{letter-spacing:.08em;text-transform:uppercase;font-size:19px}
 </style>
 </head>
 <body>

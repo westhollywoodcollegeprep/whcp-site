@@ -9,14 +9,14 @@ import base64, hashlib, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FONTS = "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com"
+FONTS = "style-src 'self' 'unsafe-inline'; font-src 'self'"
 SHEET = "https://script.google.com https://script.googleusercontent.com"
 COMMON = "base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'"
 
 PAGES = {
     'frontdesk-q7m4x2/index.html': f"{FONTS}; img-src 'self' data: blob:; connect-src 'self' {SHEET}",
     'frontdesk-q7m4x2/staff/index.html': f"{FONTS}; img-src 'self' data:; connect-src 'self' {SHEET}",
-    'board/index.html': f"{FONTS}; img-src 'self' data:; media-src data: blob:; connect-src 'self' https://api.open-meteo.com https://fonts.googleapis.com https://fonts.gstatic.com",
+    'board/index.html': f"{FONTS}; img-src 'self' data:; media-src data: blob:; connect-src 'self' https://api.open-meteo.com",
 }
 
 META = re.compile(r'<meta http-equiv="Content-Security-Policy" content="[^"]*">\n?')

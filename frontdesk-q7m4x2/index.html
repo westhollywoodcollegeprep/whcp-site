@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8IPjQ6uCDbhgOw8GrgtzMMtruUx7iV+PI/By8pBC7YM=' 'sha256-6DigVbqDc8CCF9jA+UFgcLX7nJDguh7pnuMKplYDEeQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8IPjQ6uCDbhgOw8GrgtzMMtruUx7iV+PI/By8pBC7YM=' 'sha256-6DigVbqDc8CCF9jA+UFgcLX7nJDguh7pnuMKplYDEeQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WHCP Front Desk</title>
 <meta name="robots" content="noindex, nofollow">
@@ -16,18 +16,16 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/brand.css">
 <style>
 /* Layout idea: a front-desk tablet app. Paper ground, navy ink, one seal blue for actions.
    Big touch targets, one job per screen, header with the time on every screen. Single theme by choice. */
 :root{
   color-scheme:light;
-  --paper:#F4F2ED; --card:#FFFFFF; --ink:#10233F; --soft:#5A6478; --blue:#0757A7; --sky:#E3EEFB;
+  --paper:var(--stone); --card:#FFFFFF; --ink:var(--navy); --soft:var(--mute); --blue:var(--link); --sky:#E3EEFB;
   --line:rgba(16,35,63,.18); --warn:#9A3412; --warnbg:#FDEBDD; --ok:#1E6B3A; --okbg:#E1F2E6;
-  --display:'Chakra Petch','Eurostile','Arial Narrow',Arial,sans-serif;
-  --body:'Jost','Avenir Next','Segoe UI',Arial,sans-serif;
+  --display:var(--f-head);
+  --body:var(--f-ui);
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
@@ -77,7 +75,7 @@ main{flex:1;display:flex;flex-direction:column;padding-top:22px;min-height:0}
 .choice.c-fam span{color:#C9CFDA}
 .choice.c-stf{background:var(--card)}
 .choice.c-stf span{color:var(--soft)}
-.staffbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:18px 22px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.staffbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;padding:18px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
 .sb-l{display:flex;align-items:center;gap:14px}
 .sb-l svg{width:36px;height:36px;flex:none}
 .sb-l b{display:block;font-family:var(--display);font-size:24px;line-height:1.1}
@@ -90,7 +88,7 @@ main{flex:1;display:flex;flex-direction:column;padding-top:22px;min-height:0}
 .seg{display:inline-flex;background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:4px}
 .seg button{min-height:50px;padding:0 26px;border:0;border-radius:999px;background:transparent;font-family:var(--display);font-weight:600;font-size:21px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.card{background:var(--card);border-radius:20px;padding:24px 26px;box-shadow:0 1px 0 rgba(16,35,63,.05),0 10px 28px rgba(16,35,63,.07)}
+.card{background:var(--card);border-radius:16px;padding:24px 26px;box-shadow:0 1px 0 rgba(16,35,63,.05),0 10px 28px rgba(16,35,63,.07)}
 .btn{min-height:64px;padding:0 26px;border-radius:16px;border:0;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;font-size:24px}
 .btn:disabled{background:#B7C3D3;color:#F4F6F9;cursor:not-allowed}
 .btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
@@ -138,13 +136,13 @@ textarea.input{padding:12px 16px;min-height:120px;line-height:1.4}
   .confirm .field label[for="other"]{position:absolute;left:-9999px}
 }
 .adults{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.adult{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);text-align:left}
+.adult{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--card);text-align:left}
 .adult[aria-pressed="true"]{border:2px solid var(--blue);background:#F6FAFE}
 .adult .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--soft)}
 .adult[aria-pressed="true"] .dot{border:7px solid var(--blue)}
 .adult b{display:block;font-weight:500}
 .adult span{display:block;font-size:16px;color:var(--soft)}
-.sigwrap{position:relative;border:1.5px solid rgba(16,35,63,.3);border-radius:14px;background:#FBFAF7;height:170px;touch-action:none}
+.sigwrap{position:relative;border:1.5px solid rgba(16,35,63,.3);border-radius:16px;background:#FBFAF7;height:170px;touch-action:none}
 .signcard{display:flex;flex-direction:column;gap:12px}
 .btn.tutbtn{background:var(--ink)}
 .tutnote{font-size:14px;color:var(--soft);font-weight:400;font-family:var(--body)}
@@ -190,7 +188,7 @@ textarea.input{padding:12px 16px;min-height:120px;line-height:1.4}
 .pad button.plain{border:0;background:transparent;color:var(--soft);font-family:var(--body);font-size:19px;font-weight:400}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.who{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 24px;background:var(--ink);color:var(--paper);border-radius:20px}
+.who{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:20px 24px;background:var(--ink);color:var(--paper);border-radius:16px}
 .who .av{width:58px;height:58px;background:var(--blue);color:#fff;font-size:22px}
 .who h2{font-size:30px}
 .who .meta{font-size:18px;color:#C9CFDA}
@@ -221,7 +219,7 @@ tr.today td{color:var(--blue);font-weight:500}
 .it b{font-weight:500}
 .it .sub{font-size:16px;color:var(--soft)}
 .lockbox{max-width:440px;margin:auto;display:flex;flex-direction:column;gap:16px;width:100%}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:14px;font-size:19px;z-index:20}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:16px;font-size:19px;z-index:20}
 .toast.bad{background:var(--warn)}
 .mono{font-variant-numeric:tabular-nums}
 /* Feel (Apple HIG): every tap answers, screens glide in, success lands with a little spring. */
@@ -239,6 +237,12 @@ button:active:not(:disabled){transform:scale(.96);transition-duration:.08s}
 [aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:feel-tick .35s cubic-bezier(.34,1.56,.64,1)}
 @keyframes feel-tick{40%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){button,#app.enter > *,.done .ring,.done h1,.done p,.done .btn,[aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:none!important;transition:none!important}.done .ring path{stroke-dashoffset:0}}
+
+/* WHCP brand standard (same as the website): Cormorant headings, Jost for controls, Chakra Petch only in the school name */
+h1,h2,h3,.clock,.choice b,.sb-l b,.stats div b{font-weight:600;font-variant-numeric:lining-nums}
+.brand b,.brand span{font-family:var(--f-mark)}
+.seg button,.btn,.av,.pad button{font-family:var(--f-ui);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.btn{letter-spacing:.08em;text-transform:uppercase;font-size:20px}
 </style>
 </head>
 <body>
