@@ -167,7 +167,8 @@
   form.appendChild(go);
 
   var note = el('p', 'wc-note');
-  note.appendChild(document.createTextNode('For adults. Don’t share private info. Chats are used to improve answers. '));
+  note.appendChild(document.createTextNode('For adults. Don’t share private info. Chats are used to improve answers.'));
+  note.appendChild(document.createElement('br'));
   var pol = el('a', null, 'Privacy Policy');
   pol.href = '/privacy';
   note.appendChild(pol);
