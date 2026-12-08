@@ -177,6 +177,10 @@
   panel.appendChild(chips);
   panel.appendChild(form);
   panel.appendChild(note);
+  /* keep the note on one line: shrink it until it fits the panel, on any screen */
+  function fitNote(){ note.style.fontSize = ''; var fs = parseFloat(getComputedStyle(note).fontSize) || 11, n = 0;
+    while (note.scrollWidth > note.clientWidth && fs > 7 && n++ < 30) { fs -= 0.25; note.style.fontSize = fs + 'px'; } }
+  if (window.ResizeObserver) new ResizeObserver(fitNote).observe(panel); else window.addEventListener('resize', fitNote);
 
   var lastWho = '';
   function bubble(role, text) {
