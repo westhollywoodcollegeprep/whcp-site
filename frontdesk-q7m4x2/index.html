@@ -24,7 +24,7 @@
   color-scheme:light;
   --paper:var(--stone); --card:#FFFFFF; --ink:var(--navy); --soft:var(--mute); --blue:var(--link); --sky:#E3EEFB;
   --line:rgba(16,35,63,.18); --warn:#9A3412; --warnbg:#FDEBDD; --ok:#1E6B3A; --okbg:#E1F2E6;
-  --display:var(--f-head);
+  --display:var(--f-mark);
   --body:var(--f-ui);
 }
 *{box-sizing:border-box}
@@ -238,11 +238,6 @@ button:active:not(:disabled){transform:scale(.96);transition-duration:.08s}
 @keyframes feel-tick{40%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){button,#app.enter > *,.done .ring,.done h1,.done p,.done .btn,[aria-pressed="true"] .tick,[aria-pressed="true"] .dot,[aria-pressed="true"] .av{animation:none!important;transition:none!important}.done .ring path{stroke-dashoffset:0}}
 
-/* WHCP brand standard (same as the website): Cormorant headings, Jost for controls, Chakra Petch only in the school name */
-h1,h2,h3,.clock,.choice b,.sb-l b,.stats div b{font-weight:600;font-variant-numeric:lining-nums}
-.brand b,.brand span{font-family:var(--f-mark)}
-.seg button,.btn,.av,.pad button{font-family:var(--f-ui);font-weight:500;font-variant-numeric:lining-nums tabular-nums}
-.btn{letter-spacing:.08em;text-transform:uppercase;font-size:20px}
 </style>
 </head>
 <body>
