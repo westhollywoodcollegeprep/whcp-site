@@ -267,3 +267,12 @@
 
 /* footer year follows the visitor's calendar, so it turns over at midnight on New Year's without a rebuild */
 (function(){var y=String(new Date().getFullYear());document.querySelectorAll('[data-year]').forEach(function(e){if(e.textContent!==y)e.textContent=y})})();
+
+/* footer owl easter egg: three quick clicks and it flies a lap with a gold trail */
+(function(){var w=document.querySelector('.foot-seal'),o=w&&w.querySelector('span'),say=w&&w.querySelector('.owl-say');if(!o)return;
+  var n=0,t,busy=false,lines=['Hoo, me?','Hoo hoo!','Whoo-hoo!'];
+  o.addEventListener('click',function(){if(busy)return;n++;clearTimeout(t);t=setTimeout(function(){n=0;say.textContent=lines[0]},1200);say.textContent=lines[Math.min(n,2)];
+    if(n<3)return;n=0;busy=true;say.textContent='Go WHCP!';say.classList.add('on');o.classList.add('fly');
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var k=0,iv=setInterval(function(){var r=o.getBoundingClientRect(),b=w.getBoundingClientRect(),p=document.createElement('i');p.className='owl-spark';p.style.left=(r.left-b.left+r.width/2)+'px';p.style.top=(r.top-b.top+r.height/2)+'px';p.style.setProperty('--dx',(Math.random()*40-20)+'px');p.style.setProperty('--dy',(Math.random()*30+10)+'px');w.appendChild(p);setTimeout(function(){p.remove()},900);if(++k>30)clearInterval(iv)},70)}
+    setTimeout(function(){o.classList.remove('fly');say.classList.remove('on');say.textContent=lines[0];busy=false},2500)});
+})();
