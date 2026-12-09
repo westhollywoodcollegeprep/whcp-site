@@ -156,20 +156,20 @@ footer .foot-top{border-bottom:0}
 .foot-seal{display:flex;align-items:center;gap:22px}
 .foot-seal::before,.foot-seal::after{content:'';flex:1;height:1px;background:var(--line-dark)}
 .foot-seal span{width:46px;aspect-ratio:880/990;background:var(--brass-bright);opacity:.75;-webkit-mask:url(/img/owl-lines.svg) center/contain no-repeat;mask:url(/img/owl-lines.svg) center/contain no-repeat;transition:transform .4s,opacity .4s}
-.foot-seal:hover span{opacity:1;transform:translateY(-3px)}
+.foot-seal span:hover{opacity:1;transform:translateY(-3px)}
 /* easter egg: hover the footer owl and it turns gold and says hi; click it three times and it takes a lap */
 .foot-seal{position:relative}
 .foot-seal span{cursor:pointer;transition:transform .4s,opacity .4s,background .3s}
-.foot-seal:hover span{background:linear-gradient(100deg,#C9A227,#F2C94C 50%,#C9A227);animation:owl-tilt 1.1s ease-in-out}
+.foot-seal span:hover{background:linear-gradient(100deg,#C9A227,#F2C94C 50%,#C9A227);animation:owl-tilt 1.1s ease-in-out}
 @keyframes owl-tilt{0%,100%{transform:translateY(-3px) rotate(0)}30%{transform:translateY(-3px) rotate(-9deg)}60%{transform:translateY(-3px) rotate(7deg)}}
 .owl-say{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);padding:6px 12px;border-radius:12px;background:#fff;color:var(--navy);font:italic 600 17px/1 'Cormorant Garamond',serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .owl-say::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
-.foot-seal:hover .owl-say,.owl-say.on{opacity:1;transform:translate(-50%,0)}
+.foot-seal span:hover + .owl-say,.owl-say.on{opacity:1;transform:translate(-50%,0)}
 .foot-seal span.fly{animation:owl-fly 2.4s cubic-bezier(.45,0,.25,1)}
 @keyframes owl-fly{0%{transform:translate(0,0) rotate(0) scale(1)}15%{transform:translate(-30px,-60px) rotate(-14deg) scale(1.15)}40%{transform:translate(-260px,-130px) rotate(-6deg) scale(1.3)}60%{transform:translate(220px,-170px) rotate(12deg) scale(1.3)}82%{transform:translate(60px,-50px) rotate(-8deg) scale(1.1)}100%{transform:translate(0,0) rotate(0) scale(1)}}
 .owl-spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#F2C94C;pointer-events:none;box-shadow:0 0 10px #F2C94C;animation:owl-spark .9s ease-out forwards}
 @keyframes owl-spark{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
-@media(prefers-reduced-motion:reduce){.foot-seal:hover span,.foot-seal span.fly{animation:none}}
+@media(prefers-reduced-motion:reduce){.foot-seal span:hover,.foot-seal span.fly{animation:none}}
 /* Transcripts & Diplomas */
 .rd-two{margin:36px 0 48px}
 .rd-two a,.rd-q a{color:var(--navy)}
